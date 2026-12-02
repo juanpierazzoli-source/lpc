@@ -369,13 +369,26 @@
       --pos: 85% 0%;
     }
 
-    /* Screen 3's four terms are phrases, not single words: two to a row at
-       this width, "Cómo trabajamos" wrapped and left the second row ragged.
-       They stack instead — on a phone that reads as a menu — and the copy
-       starts below the taller nav. */
-    #about .nav { grid-template-columns: minmax(0, 1fr); }
+    /* Two to a row, like the showcase above. Screen 3's terms are phrases
+       rather than single words, so they need their own size to hold one line
+       each: "Cómo trabajamos" measures 179px at the shared 1.35rem and the
+       column is 153px at 375 wide, so it wrapped and left the second row
+       ragged. The floor is the largest size that still fits a 360px phone,
+       and wider phones scale up from there.
 
-    #about .copy { top: 9rem; }
+       No `top` override goes with this: a two-row nav is short enough that
+       screen 3's copy starts at the same height as the showcase's, which is
+       the whole point — scrolling between the two, nothing moves. */
+    #about .nav button { font-size: clamp(1.05rem, 4.4vw, 1.25rem); }
+
+    /* A tablet in portrait is wide enough that the right-edge crop at 160%
+       brings the dark windows of the building up behind the list, where a
+       phone still sees sky. Pushing to 180% is only needed in that range;
+       phones keep the tighter frame, which is the one that still shows the
+       grill at the bottom. */
+    @media (min-width: 601px) {
+      .shot[data-key="hacemos"] { --size: auto 180%; }
+    }
 
     /* Narrow column: the term gets its own line and the definition sits
        under it. The items then need real air between them, otherwise one
