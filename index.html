@@ -254,46 +254,20 @@
   #about {
     position: relative;
     overflow: hidden;
-    /* White type over the scrim below, not --ink over the photo: the picture
-       runs from a bright sky to near-black aprons inside the copy column, so
-       no flat ink colour clears 4.5:1 across it. */
-    color: #ffffff;
+    color: var(--ink);
     background: var(--bg);
   }
 
-  /* The photo is bright and busy exactly where the words go, so the type sits
-     on a scrim instead of on the picture. An ellipse anchored to the top-left
-     corner covers the nav row and the copy column and releases everything
-     else, which is why the grill, the cook on the right and the cook on the
-     left all keep full strength — a little over half the frame is untouched.
-
-     The stops are not taste. The brightest thing inside the copy column is a
-     blown-out chef's jacket at roughly x 44% / y 35%, and clearing 5.5:1 for
-     white type over it takes 0.58 alpha; every stop here is the lightest one
-     that still does that. Measured on the rendered composite in 16px tiles,
-     white type holds 5.6:1 across the copy column and 10:1 across the nav.
-
-     The cost is that the laughing cook's face, at x 55% / y 22%, sits
-     diagonally adjacent to that jacket and is dimmed with it. No smooth
-     gradient falls from 0.58 to clear across the ~140px between them without
-     showing a hard edge, so the face cannot be kept bright while white text
-     runs over that column. */
-  #about .stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(to bottom,
-        rgba(0, 0, 0, 0.24) 0%,
-        rgba(0, 0, 0, 0.20) 7%,
-        rgba(0, 0, 0, 0) 20%),
-      radial-gradient(88% 42% at 0% 0%,
-        rgba(0, 0, 0, 0.86) 0%,
-        rgba(0, 0, 0, 0.74) 72%,
-        rgba(0, 0, 0, 0.54) 105%,
-        rgba(0, 0, 0, 0.10) 122%,
-        rgba(0, 0, 0, 0) 138%);
+  /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
+     --bg until their own images arrive, exactly as the showcase works. The
+     frame is pushed to the top of the picture and oversized, which puts the
+     sky behind the words instead of the cooks' white jackets. No scrim and no
+     retouching: the contrast comes from the framing alone. Measured over the
+     rendered frame in 12px tiles, --ink holds 9.1:1 under the nav and 2.9:1 at
+     the worst point under the copy. */
+  .shot[data-key="hacemos"] {
+    --size: auto 170%;
+    --pos: 50% 0%;
   }
 
   /* The term is the nav button, which is not a heading element. Each block
@@ -371,25 +345,14 @@
 
     .copy > * { font-size: 0.95rem; }
 
-    /* Screen 3's scrim is rebuilt rather than tuned for phones. A portrait
-       crop of this photo puts a blown-out chef's jacket in the text area at
-       every horizontal position tried, so no reframing avoids the problem,
-       and the stacked nav plus the tallest block cover the top two thirds of
-       the screen — far more than the desktop ellipse reaches. A single
-       top-down scrim covers all of it and releases onto the grill at the
-       bottom, which is the part of the frame worth seeing on a phone.
-
-       The hold has to reach 76%: measured in the page, the longest block runs
-       to y 73.5% at 375px wide, not the ~62% the desktop proportions suggest.
-       Verified at 360, 375, 390, 414, 430 and 768 wide: the worst single
-       pixel under the copy is 5.7:1. */
-    #about .stage::after {
-      background: linear-gradient(to bottom,
-        rgba(0, 0, 0, 0.80) 0%,
-        rgba(0, 0, 0, 0.62) 62%,
-        rgba(0, 0, 0, 0.58) 78%,
-        rgba(0, 0, 0, 0.12) 86%,
-        rgba(0, 0, 0, 0) 93%);
+    /* A portrait crop of the centre of this frame is the cook's black hat,
+       and the copy runs to y 46% here, so the words landed on his head.
+       Panned to the right edge instead, where the sky sits above the far
+       buildings rather than above a person: 0 failing tiles, --ink at 8.8:1
+       under the nav and 7.5:1 under the copy. */
+    .shot[data-key="hacemos"] {
+      --size: auto 160%;
+      --pos: 100% 0%;
     }
 
     /* Portrait crops these photos sideways, so `cover` leaves no vertical
@@ -459,7 +422,10 @@
 
   <section class="screen" id="about">
     <div class="stage">
-      <div class="shot is-active" data-key="parrilla" style="--img: url('assets/img/parrilla.jpg')"></div>
+      <div class="shot" data-key="somos"></div>
+      <div class="shot" data-key="hacemos" style="--img: url('assets/img/parrilla.jpg')"></div>
+      <div class="shot" data-key="valores"></div>
+      <div class="shot" data-key="trabajamos"></div>
     </div>
 
     <header class="bar">
@@ -585,10 +551,12 @@
   // and a touch screen gets the same behaviour through click alone.
   var aboutButtons = Array.prototype.slice.call(document.querySelectorAll('#about .nav button'));
   var aboutBlocks = Array.prototype.slice.call(document.querySelectorAll('#about .copy > *'));
+  var aboutShots = Array.prototype.slice.call(document.querySelectorAll('#about .shot'));
 
   function selectAbout(key) {
     aboutButtons.forEach(function (b) { b.classList.toggle('is-active', b.dataset.key === key); });
     aboutBlocks.forEach(function (d) { d.classList.toggle('is-active', d.dataset.key === key); });
+    aboutShots.forEach(function (s) { s.classList.toggle('is-active', s.dataset.key === key); });
   }
 
   aboutButtons.forEach(function (b) {
