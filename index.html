@@ -62,6 +62,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .copy > *,
+    .copy > .is-active { transition: none; }
   }
 
   /* dvh, not svh. svh is the height the window has with the browser bars
@@ -215,152 +217,89 @@
     width: calc((100% - 2 * var(--gutter)) / 2);
   }
 
-  .copy p {
+  /* Every block in both sections is stacked in the same grid cell and
+     cross-fades in place. `> *` rather than `p`, because screen 3's blocks
+     are divs holding lists. Visibility follows the fade, one tick behind, so
+     an inactive block is not read by a screen reader or hit by the pointer
+     while it sits there at zero opacity. */
+  .copy > * {
     grid-area: 1 / 1;
     margin: 0;
     color: inherit;
     font-size: clamp(0.95rem, 1vw, 1.25rem);
     line-height: 1.5;
     opacity: 0;
-    transition: opacity 300ms ease;
+    visibility: hidden;
+    transition: opacity 300ms ease, visibility 0s linear 300ms;
   }
 
-  .copy p.is-active {
+  .copy > .is-active {
     opacity: 1;
+    visibility: visible;
+    transition: opacity 300ms ease, visibility 0s;
   }
 
-  /* ---------- Screen 3: who we are — each item opens on hover ---------- */
+  /* ---------- Screen 3: who we are — the showcase's grammar, no photo ----------
+
+     The same .bar, .nav and .copy as screen 2, reused rather than copied: the
+     four words land exactly where the showcase's four words land, the three
+     inactive ones hold at --dim, and the block below cross-fades in the same
+     cell. Scrolling from one section to the next, nothing on screen moves —
+     only the words change. Nothing grows either, so this section is always
+     exactly one screen tall. */
 
   #about {
-    /* Grows past the viewport when every item is open. */
-    height: auto;
-    min-height: 100svh;
-    min-height: 100dvh;
-    /* Same top offset the nav has in the showcase, so the first word sits
-       at the same distance from its section's edge. */
-    padding: var(--section-gap) var(--gutter);
-  }
-
-  /* One column: the four items stack, every head flush with the gutter —
-     the same left edge "milanesas" sits on in the showcase. */
-  .about-inner {
-    width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.6rem;
-    align-items: start;
-  }
-
-  .item h2 {
-    margin: 0;
-    font-size: inherit;
-    font-weight: 400;
-  }
-
-  .item-head {
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    /* The same display type as the showcase nav — size, tracking and
-       leading — so both sections read as one typographic system. */
-    font-weight: 700;
-    font-size: clamp(1rem, 1.5vw, 1.85rem);
-    letter-spacing: -0.01em;
-    line-height: 1;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .item-head:focus { outline: none; }
-
-  .item-head:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-  }
-
-  /* 0fr -> 1fr animates to the content's natural height. */
-  .panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-
-  /* Closing: the text fades out first, then the box collapses. */
-  .panel-inner {
+    position: relative;
     overflow: hidden;
-    opacity: 0;
-    transition: opacity 240ms ease;
+    color: var(--ink);
+    background: var(--bg);
   }
 
-  .panel-inner > * {
-    margin: 0;
-  }
-
-  .panel-inner > * + * {
-    margin-top: 0.75rem;
-  }
-
-  .panel p,
-  .panel li {
-    font-size: clamp(0.95rem, 1vw, 1.25rem);
-    line-height: 1.5;
-    /* Lets the browser pull a word down rather than leave one alone on the
-       last line. It handles most cases; the ones it cannot are tied with a
-       hard space at the source. */
-    text-wrap: pretty;
-  }
-
-  .panel .lead {
-    font-style: italic;
-  }
-
-  /* Kept on one line of its own, never broken mid-phrase. */
-  .panel .nb {
+  /* The term is the nav button, which is not a heading element. Each block
+     repeats it for the document outline and for screen readers, out of sight. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
   }
 
-  /* "Quiénes somos" reads as prose, so it gets a shorter measure than the
-     lists. In ch, not px, so the break holds when the type scales with the
-     viewport; `pretty` keeps a lone word off the last line. */
-  .item-intro .panel p {
-    max-width: 58ch;
-    text-wrap: pretty;
+  .block > * {
+    margin: 0;
   }
 
-  .panel ul {
+  .block > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .block ul {
     padding: 0;
     list-style: none;
   }
 
-  .panel li + li {
+  .block li + li {
     margin-top: 0.1rem;
   }
 
-  .panel .pad {
-    height: 0.7rem;
+  /* Lets the browser pull a word down rather than leave one alone on the
+     last line. It handles most cases; the ones it cannot are tied with a
+     hard space at the source. */
+  .block p,
+  .block li {
+    text-wrap: pretty;
   }
 
-  /* Open: hover adds .is-open and keeps it, so items stack up open.
-     Keyboard focus is handled in JS via :focus-visible — a plain
-     :focus-within here would reopen the item on the very click that
-     closes it, because clicking a button focuses it. */
-  .item.is-open .panel {
-    grid-template-rows: 1fr;
+  .block .lead {
+    font-style: italic;
   }
 
-  /* Opening: the box starts growing, then the text fades in behind it. */
-  .item.is-open .panel-inner {
-    opacity: 1;
-    transition: opacity 420ms ease 120ms;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .panel,
-    .panel-inner { transition: none; }
+  /* Kept on one line of its own, never broken mid-phrase. */
+  .block .nb {
+    white-space: nowrap;
   }
 
   /* ---------- Mobile ---------- */
@@ -389,7 +328,7 @@
       width: auto;
     }
 
-    .copy p { font-size: 0.95rem; }
+    .copy > * { font-size: 0.95rem; }
 
     /* Portrait crops these photos sideways, so `cover` leaves no vertical
        slack to shift them. Oversizing first makes room to push the image
@@ -405,21 +344,20 @@
       --pos: 85% 0%;
     }
 
-    /* The column is narrower here, so the items sit a touch closer. */
-    .about-inner { row-gap: 1.4rem; }
+    /* Screen 3's four terms are phrases, not single words: two to a row at
+       this width, "Cómo trabajamos" wrapped and left the second row ragged.
+       They stack instead — on a phone that reads as a menu — and the copy
+       starts below the taller nav. */
+    #about .nav { grid-template-columns: minmax(0, 1fr); }
 
-    /* Matches .nav button on phones, same as it does on desktop. */
-    .item-head { font-size: 1.35rem; }
+    #about .copy { top: 9rem; }
 
     /* Narrow column: the term gets its own line and the definition sits
        under it. The items then need real air between them, otherwise one
        term runs straight into the previous definition. */
-    .panel ul.defs b { display: block; }
+    .block ul.defs b { display: block; }
 
-    .panel ul.defs li + li { margin-top: 0.55rem; }
-
-    .panel p,
-    .panel li { font-size: 0.95rem; }
+    .block ul.defs li + li { margin-top: 0.55rem; }
   }
 </style>
 </head>
@@ -458,67 +396,64 @@
   </section>
 
   <section class="screen" id="about">
-    <div class="about-inner">
+    <header class="bar">
+      <nav class="nav">
+        <button type="button" data-key="somos">Quiénes somos</button>
+        <button type="button" data-key="hacemos">Qué hacemos</button>
+        <button type="button" data-key="valores">Valores</button>
+        <button type="button" data-key="trabajamos">Cómo trabajamos</button>
+      </nav>
+    </header>
 
-      <article class="item item-intro">
-        <h2><button type="button" class="item-head" aria-expanded="false">Quiénes somos</button></h2>
-        <div class="panel"><div class="panel-inner">
-          <div class="pad"></div>
-          <p class="lead">Cuidamos y mejoramos el ánimo de las personas.</p>
-          <p>Lo hacemos a través de la cocina y la producción: alimentación en empresas, catering, restaurantes, alimentos elaborados, formación de equipos y producción propia a campo.<br><span class="nb">Del campo a la mesa.</span></p>
-        </div></div>
-      </article>
+    <div class="copy">
 
-      <article class="item">
-        <h2><button type="button" class="item-head" aria-expanded="false">Qué hacemos</button></h2>
-        <div class="panel"><div class="panel-inner">
-          <div class="pad"></div>
-          <ul>
-            <li><b>P_Comedores</b> — alimentación para empresas</li>
-            <li><b>LPC Catering</b> — eventos</li>
-            <li><b>LPC Restaurantes</b> — Hermanos, La Valiente, Pick Up, Racket</li>
-            <li><b>P Milas</b> — milanesas congeladas</li>
-            <li><b>La Villa</b> — granja sustentable y producción agropecuaria</li>
-            <li><b>LPC Rutas</b> — Ruta 8, km 105</li>
-            <li><b>LPC Academia</b> — formación en cocina</li>
-            <li><b>LPC Redes</b> — contenidos</li>
-          </ul>
-        </div></div>
-      </article>
+      <div class="block" data-key="somos">
+        <h2 class="sr-only">Quiénes somos</h2>
+        <p class="lead">Cuidamos y mejoramos el ánimo de las personas.</p>
+        <p>Lo hacemos a través de la cocina y la producción: alimentación en empresas, catering, restaurantes, alimentos elaborados, formación de equipos y producción propia a campo.<br><span class="nb">Del campo a la mesa.</span></p>
+      </div>
 
-      <article class="item">
-        <h2><button type="button" class="item-head" aria-expanded="false">Valores</button></h2>
-        <div class="panel"><div class="panel-inner">
-          <div class="pad"></div>
-          <ul>
-            <!-- Hard space: the narrow phone column left "producto." alone. -->
-            <li>Calidad en las personas, las cocinas y el&nbsp;producto.</li>
-            <li>Progresar un poco cada día, y nunca creérsela.</li>
-            <li>Crecer suave y en control.</li>
-            <li>Dar trabajo y devolver oportunidades.</li>
-            <li>Tiempo para uno y para nuestras familias.</li>
-            <li>Vivir tranquilos y con orgullo de lo que hacemos.</li>
-            <li>Movernos con elegancia.</li>
-          </ul>
-        </div></div>
-      </article>
+      <div class="block" data-key="hacemos">
+        <h2 class="sr-only">Qué hacemos</h2>
+        <ul>
+          <li><b>P_Comedores</b> — alimentación para empresas</li>
+          <li><b>LPC Catering</b> — eventos</li>
+          <li><b>LPC Restaurantes</b> — Hermanos, La Valiente, Pick Up, Racket</li>
+          <li><b>P Milas</b> — milanesas congeladas</li>
+          <li><b>La Villa</b> — granja sustentable y producción agropecuaria</li>
+          <li><b>LPC Rutas</b> — Ruta 8, km 105</li>
+          <li><b>LPC Academia</b> — formación en cocina</li>
+          <li><b>LPC Redes</b> — contenidos</li>
+        </ul>
+      </div>
 
-      <article class="item">
-        <h2><button type="button" class="item-head" aria-expanded="false">Cómo trabajamos</button></h2>
-        <div class="panel"><div class="panel-inner">
-          <div class="pad"></div>
-          <!-- Term + definition: on phones the term takes its own line. -->
-          <ul class="defs">
-            <li><b>Servicio y gratitud.</b> Que cada persona se vaya mejor de lo que llegó.</li>
-            <li><b>Uniforme impecable.</b> Es nuestra carta de presentación.</li>
-            <li><b>Cocinas muy limpias.</b> Cocinar es fácil; cuidar la cocina no lo hace cualquiera.</li>
-            <li><b>Buenos productos.</b> Conocerlos, elegirlos y respetar el trabajo que hay detrás.</li>
-            <li><b>Depósitos ordenados.</b> Sin orden no hay progreso.</li>
-            <li><b>Cámaras siempre limpias.</b> No se limpian: están limpias.</li>
-            <li><b>Trabajo en equipo.</b> Colaborar, no competir.</li>
-          </ul>
-        </div></div>
-      </article>
+      <div class="block" data-key="valores">
+        <h2 class="sr-only">Valores</h2>
+        <ul>
+          <!-- Hard space: the narrow phone column left "producto." alone. -->
+          <li>Calidad en las personas, las cocinas y el&nbsp;producto.</li>
+          <li>Progresar un poco cada día, y nunca creérsela.</li>
+          <li>Crecer suave y en control.</li>
+          <li>Dar trabajo y devolver oportunidades.</li>
+          <li>Tiempo para uno y para nuestras familias.</li>
+          <li>Vivir tranquilos y con orgullo de lo que hacemos.</li>
+          <li>Movernos con elegancia.</li>
+        </ul>
+      </div>
+
+      <div class="block" data-key="trabajamos">
+        <h2 class="sr-only">Cómo trabajamos</h2>
+        <!-- Term + definition: on phones the term takes its own line. -->
+        <ul class="defs">
+          <li><b>Servicio y gratitud.</b> Que cada persona se vaya mejor de lo que llegó.</li>
+          <li><b>Uniforme impecable.</b> Es nuestra carta de presentación.</li>
+          <li><b>Cocinas muy limpias.</b> Cocinar es fácil; cuidar la cocina no lo hace cualquiera.</li>
+          <li><b>Buenos productos.</b> Conocerlos, elegirlos y respetar el trabajo que hay detrás.</li>
+          <li><b>Depósitos ordenados.</b> Sin orden no hay progreso.</li>
+          <li><b>Cámaras siempre limpias.</b> No se limpian: están limpias.</li>
+          <li><b>Trabajo en equipo.</b> Colaborar, no competir.</li>
+        </ul>
+      </div>
 
     </div>
   </section>
@@ -527,9 +462,9 @@
 (function () {
   var intro = document.getElementById('intro');
   var showcase = document.getElementById('showcase');
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.nav button'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#showcase .nav button'));
   var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
-  var texts = Array.prototype.slice.call(document.querySelectorAll('.copy p'));
+  var texts = Array.prototype.slice.call(document.querySelectorAll('#showcase .copy > *'));
 
   // Intro: cycles on its own — 2.5s on each side.
   var HOLD = 2500;
@@ -579,68 +514,26 @@
 
   select('milanesas');
 
-  // About: hovering a word opens that item and leaves it open, so they stack
-  // up. They all fold back when the pointer leaves the section, and a click
-  // closes one on its own — which is also how a touch screen opens them.
-  var about = document.getElementById('about');
+  // Screen 3 runs the same mechanic as the showcase: the nav swaps the block
+  // in place. Nothing opens, nothing stacks, so none of the pointer bookkeeping
+  // the old accordion needed applies — hover, focus and click all just select,
+  // and a touch screen gets the same behaviour through click alone.
+  var aboutButtons = Array.prototype.slice.call(document.querySelectorAll('#about .nav button'));
+  var aboutBlocks = Array.prototype.slice.call(document.querySelectorAll('#about .copy > *'));
 
-  // Opening or closing an item shifts the ones under it. The pointer stays
-  // put, but the page slides beneath it, and the browser fires mouseenter for
-  // whatever lands under the cursor — which would toggle an item nobody aimed
-  // at. Such an event carries the same coordinates as the last one, since the
-  // pointer never moved: that is how we tell it apart from a real hover.
-  var anchorX = null;
-  var anchorY = null;
-
-  // A tap on a touch screen fires mouseenter AND click at the same spot, so
-  // a hover-toggle would open the item and the click would shut it again.
-  // Touch devices therefore go through the click handler only.
-  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-  function pointerStoodStill(e) {
-    return anchorX !== null &&
-           Math.abs(e.clientX - anchorX) <= 2 &&
-           Math.abs(e.clientY - anchorY) <= 2;
+  function selectAbout(key) {
+    aboutButtons.forEach(function (b) { b.classList.toggle('is-active', b.dataset.key === key); });
+    aboutBlocks.forEach(function (d) { d.classList.toggle('is-active', d.dataset.key === key); });
   }
 
-  var items = Array.prototype.map.call(document.querySelectorAll('.item'), function (item) {
-    var head = item.querySelector('.item-head');
-
-    function setOpen(open) {
-      item.classList.toggle('is-open', open);
-      head.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-
-    // Hovering a word toggles it: closed ones open, open ones fold back, so
-    // the whole section works without ever clicking.
-    head.addEventListener('mouseenter', function (e) {
-      if (!canHover.matches) return;
-      if (pointerStoodStill(e)) return;
-      anchorX = e.clientX;
-      anchorY = e.clientY;
-      setOpen(!item.classList.contains('is-open'));
-    });
-
-    // Keyboard only: a mouse click focuses the button too, and opening on
-    // that focus would undo the click that just closed the item.
-    head.addEventListener('focus', function () {
-      if (head.matches(':focus-visible')) setOpen(true);
-    });
-
-    head.addEventListener('click', function (e) {
-      anchorX = e.clientX;
-      anchorY = e.clientY;
-      setOpen(!item.classList.contains('is-open'));
-    });
-
-    return { close: function () { setOpen(false); } };
+  aboutButtons.forEach(function (b) {
+    var pick = function () { selectAbout(b.dataset.key); };
+    b.addEventListener('mouseenter', pick);
+    b.addEventListener('focus', pick);
+    b.addEventListener('click', pick);
   });
 
-  about.addEventListener('mouseleave', function () {
-    anchorX = null;
-    anchorY = null;
-    items.forEach(function (i) { i.close(); });
-  });
+  selectAbout('somos');
 
   // ---------- Section-to-section travel ----------
   //
@@ -664,9 +557,9 @@
     root.classList.add('glide');
 
     // Where a gesture is allowed to come to rest. Every section starts one,
-    // and a section taller than the window — #about with its items open —
-    // adds a second stop at its far end, so its photo is never skipped.
-    // Recomputed per gesture, because that height changes as items open.
+    // and a section taller than the window would add a second stop at its far
+    // end so nothing is skipped. Recomputed per gesture, since a section's
+    // height can change with the viewport.
     function stops() {
       var vh = window.innerHeight;
       var max = Math.max(0, root.scrollHeight - vh);
