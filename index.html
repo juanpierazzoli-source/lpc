@@ -371,15 +371,21 @@
 
     /* Two to a row, like the showcase above. Screen 3's terms are phrases
        rather than single words, so they need their own size to hold one line
-       each: "Cómo trabajamos" measures 179px at the shared 1.35rem and the
-       column is 153px at 375 wide, so it wrapped and left the second row
-       ragged. The floor is the largest size that still fits a 360px phone,
-       and wider phones scale up from there.
+       each: "¿cómo trabajamos?" measures 216px at the shared 1.35rem against
+       a 147px column at 375 wide, so it wrapped and left the second row
+       ragged.
+
+       The size tracks the column instead of the viewport, because that is
+       what the term has to fit inside. A column is (100vw - 2*7vw gutter
+       - 1rem gap) / 2 = 43vw - 8px, and the longest term runs 9.29x its own
+       font size, so the widest type that still holds one line is
+       (43vw - 8.9px) / 9.29. The 4.35vw - 0.9px below is that, with 6% kept
+       back for font rounding. Verified from 320 to 768.
 
        No `top` override goes with this: a two-row nav is short enough that
        screen 3's copy starts at the same height as the showcase's, which is
        the whole point — scrolling between the two, nothing moves. */
-    #about .nav button { font-size: clamp(1.05rem, 4.4vw, 1.25rem); }
+    #about .nav button { font-size: clamp(0.8rem, calc(4.35vw - 0.9px), 1.25rem); }
 
     /* A tablet in portrait is wide enough that the right-edge crop at 160%
        brings the dark windows of the building up behind the list, where a
@@ -443,23 +449,23 @@
 
     <header class="bar">
       <nav class="nav">
-        <button type="button" data-key="somos">quiénes somos</button>
-        <button type="button" data-key="hacemos">qué hacemos</button>
+        <button type="button" data-key="somos">¿quiénes somos?</button>
+        <button type="button" data-key="hacemos">¿qué hacemos?</button>
         <button type="button" data-key="valores">valores</button>
-        <button type="button" data-key="trabajamos">cómo trabajamos</button>
+        <button type="button" data-key="trabajamos">¿cómo trabajamos?</button>
       </nav>
     </header>
 
     <div class="copy">
 
       <div class="block" data-key="somos">
-        <h2 class="sr-only">Quiénes somos</h2>
+        <h2 class="sr-only">¿Quiénes somos?</h2>
         <p class="lead">Cuidamos y mejoramos el ánimo de las personas.</p>
         <p>Lo hacemos a través de la cocina y la producción: alimentación en empresas, catering, restaurantes, alimentos elaborados, formación de equipos y producción propia a campo.<br><span class="nb">Del campo a la mesa.</span></p>
       </div>
 
       <div class="block" data-key="hacemos">
-        <h2 class="sr-only">Qué hacemos</h2>
+        <h2 class="sr-only">¿Qué hacemos?</h2>
         <ul>
           <li><b>P_Comedores</b> — alimentación para empresas</li>
           <li><b>LPC Catering</b> — eventos</li>
@@ -486,7 +492,7 @@
       </div>
 
       <div class="block" data-key="trabajamos">
-        <h2 class="sr-only">Cómo trabajamos</h2>
+        <h2 class="sr-only">¿Cómo trabajamos?</h2>
         <!-- Term + definition: on phones the term takes its own line. -->
         <ul class="defs">
           <li><b>Servicio y gratitud.</b> Que cada persona se vaya mejor de lo que llegó.</li>
