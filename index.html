@@ -259,15 +259,29 @@
   }
 
   /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
-     --bg until their own images arrive, exactly as the showcase works. The
-     frame is pushed to the top of the picture and oversized, which puts the
-     sky behind the words instead of the cooks' white jackets. No scrim and no
-     retouching: the contrast comes from the framing alone. Measured over the
-     rendered frame in 12px tiles, --ink holds 9.1:1 under the nav and 2.9:1 at
-     the worst point under the copy. */
+     --bg until their own images arrive, exactly as the showcase works.
+
+     The photograph now carries its own sky — it was recropped at 1616x1473
+     with headroom above the roofline — so the frame no longer has to be blown
+     up past the viewport to find a light patch. Plain `cover` pinned to the
+     top is enough, and it shows the whole width of the scene instead of the
+     central 70%. No scrim and no retouching: the contrast comes from the
+     framing alone.
+
+     Pushed down 35% rather than pinned to the very top: the window is 908
+     source px tall and the sky runs to roughly y 550, so it can start as low
+     as y 198 and still seat the copy on sky. That buys 198px more of the
+     scene at the bottom for nothing. Swept 0% to 50% in 5% steps over 16px
+     tiles at 1512x850: 35% is the best score of the lot, 9.20:1 with 0 of
+     656 tiles failing. 40% still passes but only at 4.93:1, too close to the
+     4.5 line to survive a photo swap, and 45% fails outright.
+
+     The grill itself cannot be in frame on a laptop. The window shows 908 of
+     the 1473 source px, the copy needs the top ~314 of them on sky, and the
+     grill sits below y 1150 — the span simply does not fit. The phone shows
+     the full height and does get it. */
   .shot[data-key="hacemos"] {
-    --size: auto 170%;
-    --pos: 50% 0%;
+    --pos: 50% 35%;
   }
 
   /* The term is the nav button, which is not a heading element. Each block
@@ -345,13 +359,14 @@
 
     .copy > * { font-size: 0.95rem; }
 
-    /* A portrait crop of the centre of this frame is the cook's black hat,
-       and the copy runs to y 46% here, so the words landed on his head.
+    /* A portrait window on the centre of this frame is the cook's black hat,
+       and the copy runs to y 331 of 812 here, so the words land on his head.
        Panned to the right edge instead, where the sky sits above the far
-       buildings rather than above a person: 0 failing tiles, --ink at 8.8:1
-       under the nav and 7.5:1 under the copy. */
+       trees rather than above a person. Swept every position from 50% to
+       100% at 16px tiles: only the right edge clears 4.5:1 (7.06:1, 0 of 375
+       tiles failing); 90% still leaves 2 failures. `cover` needs no oversize
+       now, and at this aspect it is also the widest view the phone can get. */
     .shot[data-key="hacemos"] {
-      --size: auto 160%;
       --pos: 100% 0%;
     }
 
@@ -386,15 +401,6 @@
        screen 3's copy starts at the same height as the showcase's, which is
        the whole point — scrolling between the two, nothing moves. */
     #about .nav button { font-size: clamp(0.8rem, calc(4.35vw - 0.9px), 1.25rem); }
-
-    /* A tablet in portrait is wide enough that the right-edge crop at 160%
-       brings the dark windows of the building up behind the list, where a
-       phone still sees sky. Pushing to 180% is only needed in that range;
-       phones keep the tighter frame, which is the one that still shows the
-       grill at the bottom. */
-    @media (min-width: 601px) {
-      .shot[data-key="hacemos"] { --size: auto 180%; }
-    }
 
     /* Narrow column: the term gets its own line and the definition sits
        under it. The items then need real air between them, otherwise one
