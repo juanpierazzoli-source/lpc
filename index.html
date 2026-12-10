@@ -264,24 +264,26 @@
   /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
      --bg until their own images arrive, exactly as the showcase works.
 
-     This frame is the one picture on the site that has to show its subject —
-     the grill and the meat — and at full bleed it cannot. The window is 908
-     of the photograph's 1473 pixels; the copy needs the first 314 of them on
-     sky, and the meat sits below y 1150. Pushing the crop down far enough to
-     reach it drops the copy onto the cooks: measured at 16px tiles, pos-y 80%
-     scores 0.94:1 with 304 of 504 tiles failing — the backdrop goes darker
-     than the ink. There is no position on this file that gives both.
+     This photograph is shown whole rather than cropped to the frame. It is
+     1440x900 and its sky is shallow — the roofline sits at 30% of the height,
+     while the copy runs to 35% — so any framing that fills the viewport puts
+     the last lines of the list on the building. Measured per rendered line of
+     type rather than over the block's bounding box (short lines leave empty
+     space on the right that flatters the average): full bleed scores 2.94:1
+     at 1512x850, and fitting the frame height scores 2.57:1. Both need 4.5:1.
 
-     So the photograph is sized to the frame's height and set against the
-     right edge instead. It shows whole, meat included, and the copy runs on
-     white paper over its sky. Verified at 1280x800, 1512x850, 1920x1080 and
-     2560x1440: nav never below 8.12:1, copy never below 8.76:1, 0 failing
-     tiles anywhere. A full-bleed version of this would need the photograph
-     re-exported wider — same top and bottom, more left and right, about
-     3024x1700 — not taller. */
+     At 90% of the frame height the picture clears the type altogether and
+     sits in the bottom-right corner. Verified at 1280x800, 1512x850,
+     1920x1080 and 2560x1440: the worst line anywhere is 7.22:1, with no
+     failing cells. 95% fails at the two smaller widths, so 90% is the
+     largest size that holds.
+
+     A full-bleed version would need the photograph re-exported wider AND
+     with more sky — roughly 3024x1700, same bottom, about 140px more sky —
+     not this crop scaled up. */
   .shot[data-key="hacemos"] {
-    --size: auto 100%;
-    --pos: 100% 50%;
+    --size: auto 90%;
+    --pos: 100% 100%;
   }
 
   /* The term is the nav button, which is not a heading element. Each block
