@@ -192,6 +192,9 @@
     /* Framed so the area behind the copy keeps its contrast. */
     background-size: var(--size, cover);
     background-position: var(--pos, center);
+    /* `cover` always fills, so a repeat never showed; any --size that leaves
+       the frame short would tile the picture instead of letting --bg through. */
+    background-repeat: no-repeat;
     background-color: var(--bg);
     opacity: 0;
     transition: opacity var(--fade) ease;
@@ -261,27 +264,24 @@
   /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
      --bg until their own images arrive, exactly as the showcase works.
 
-     The photograph now carries its own sky — it was recropped at 1616x1473
-     with headroom above the roofline — so the frame no longer has to be blown
-     up past the viewport to find a light patch. Plain `cover` pinned to the
-     top is enough, and it shows the whole width of the scene instead of the
-     central 70%. No scrim and no retouching: the contrast comes from the
-     framing alone.
+     This frame is the one picture on the site that has to show its subject —
+     the grill and the meat — and at full bleed it cannot. The window is 908
+     of the photograph's 1473 pixels; the copy needs the first 314 of them on
+     sky, and the meat sits below y 1150. Pushing the crop down far enough to
+     reach it drops the copy onto the cooks: measured at 16px tiles, pos-y 80%
+     scores 0.94:1 with 304 of 504 tiles failing — the backdrop goes darker
+     than the ink. There is no position on this file that gives both.
 
-     Pushed down 35% rather than pinned to the very top: the window is 908
-     source px tall and the sky runs to roughly y 550, so it can start as low
-     as y 198 and still seat the copy on sky. That buys 198px more of the
-     scene at the bottom for nothing. Swept 0% to 50% in 5% steps over 16px
-     tiles at 1512x850: 35% is the best score of the lot, 9.20:1 with 0 of
-     656 tiles failing. 40% still passes but only at 4.93:1, too close to the
-     4.5 line to survive a photo swap, and 45% fails outright.
-
-     The grill itself cannot be in frame on a laptop. The window shows 908 of
-     the 1473 source px, the copy needs the top ~314 of them on sky, and the
-     grill sits below y 1150 — the span simply does not fit. The phone shows
-     the full height and does get it. */
+     So the photograph is sized to the frame's height and set against the
+     right edge instead. It shows whole, meat included, and the copy runs on
+     white paper over its sky. Verified at 1280x800, 1512x850, 1920x1080 and
+     2560x1440: nav never below 8.12:1, copy never below 8.76:1, 0 failing
+     tiles anywhere. A full-bleed version of this would need the photograph
+     re-exported wider — same top and bottom, more left and right, about
+     3024x1700 — not taller. */
   .shot[data-key="hacemos"] {
-    --pos: 50% 35%;
+    --size: auto 100%;
+    --pos: 100% 50%;
   }
 
   /* The term is the nav button, which is not a heading element. Each block
