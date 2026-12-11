@@ -222,8 +222,12 @@
     left: var(--gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    /* Two nav columns wide: every copy block ends where "carne" starts. */
-    width: calc((100% - 2 * var(--gutter)) / 2);
+    /* The picture limit. On every screen the open part of the frame runs out
+       at about a third of the stage, so a block wider than this puts its
+       longest lines on whatever the photograph happens to have over there.
+       It replaces the old half-the-nav width, which was 68 characters a line
+       at 1512 and 88 at 2560. */
+    width: 33%;
   }
 
   /* Every block in both sections is stacked in the same grid cell and
@@ -233,6 +237,12 @@
      while it sits there at zero opacity. */
   .copy > * {
     grid-area: 1 / 1;
+    /* The reading limit, and the narrower of the two caps usually wins. It
+       sits on the block rather than on .copy because ch is relative to the
+       font-size of the element it is written on, and only the blocks carry
+       the copy size — .copy itself is still at the 16px body default, so a
+       ch here is the real character width of the text being measured. */
+    max-width: 52ch;
     margin: 0;
     color: inherit;
     font-size: clamp(0.95rem, 1vw, 1.25rem);
