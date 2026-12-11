@@ -279,6 +279,13 @@
     --pos: center;
   }
 
+  /* Same treatment as the frame above: a true 16:9 (1.7778), so it fills the
+     viewport whole, with no oversizing and no panning. */
+  .shot[data-key="valores"] {
+    --size: cover;
+    --pos: center;
+  }
+
   /* The term is the nav button, which is not a heading element. Each block
      repeats it for the document outline and for screen readers, out of sight. */
   .sr-only {
@@ -449,7 +456,7 @@
     <div class="stage">
       <div class="shot" data-key="somos"></div>
       <div class="shot" data-key="hacemos" style="--img: url('assets/img/parrilla.jpg')"></div>
-      <div class="shot" data-key="valores"></div>
+      <div class="shot" data-key="valores" style="--img: url('assets/img/despiece.jpg')"></div>
       <div class="shot" data-key="trabajamos"></div>
     </div>
 
