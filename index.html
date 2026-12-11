@@ -286,6 +286,13 @@
     --pos: center;
   }
 
+  /* Also a true 16:9, delivered at 1920x1080. Same rule: the whole frame,
+     centred, nothing cropped on a 16:9 screen. */
+  .shot[data-key="somos"] {
+    --size: cover;
+    --pos: center;
+  }
+
   /* The term is the nav button, which is not a heading element. Each block
      repeats it for the document outline and for screen readers, out of sight. */
   .sr-only {
@@ -454,7 +461,7 @@
 
   <section class="screen" id="about">
     <div class="stage">
-      <div class="shot" data-key="somos"></div>
+      <div class="shot" data-key="somos" style="--img: url('assets/img/somos.jpg')"></div>
       <div class="shot" data-key="hacemos" style="--img: url('assets/img/parrilla.jpg')"></div>
       <div class="shot" data-key="valores" style="--img: url('assets/img/despiece.jpg')"></div>
       <div class="shot" data-key="trabajamos"></div>
