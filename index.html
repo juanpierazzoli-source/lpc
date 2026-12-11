@@ -264,26 +264,27 @@
   /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
      --bg until their own images arrive, exactly as the showcase works.
 
-     This photograph is shown whole rather than cropped to the frame. At
-     2000x1112 its proportion (1.799) is wide enough that `cover` would keep
-     the full height on any ordinary screen, but its sky is uneven: measured
-     in 8px tiles, the backdrop clears 4.5:1 down to 41.7% of the height on
-     the right, and only to 25.2% under the left third, where the trees rise.
-     The copy runs to 34.4% of the frame height. So at full bleed the list
-     lands on those trees — 2.13:1 at 1512x850, 2.32:1 at 1280x800.
+     Full bleed, as the rest of the site is. The photograph is 2000x1112 and
+     its sky is uneven: measured per column in 8px tiles, the backdrop clears
+     4.5:1 down to 41.7% of the height on the right but only to 25.2% under
+     the left third, where the trees rise. Shown at its own size the copy runs
+     to 34.4% of the frame height and lands on those trees — 2.13:1.
 
-     At 85% of the frame height the picture clears the type and sits in the
-     bottom-right corner. Verified at 1280x800, 1512x850, 1920x1080 and
-     2560x1440: worst line anywhere 9.47:1, no failing cells. 90% fails at
-     1280x800 and 95% at three of the four widths, so 85% is the ceiling.
+     Oversizing to 130% and pinning to the top fixes that without any white:
+     the copy then covers only 26% of the picture's height, which is inside
+     the sky everywhere across the width. Swept 100% to 160% against three
+     vertical positions at 1280x800, 1512x850, 1920x1080 and 2560x1440; this
+     is the largest view of the photograph that clears 4.5:1 at every width
+     (worst line 7.07:1, no failing cells). Below 130% nothing passes.
 
-     To go full bleed the photograph needs more sky over its LEFT third, not
-     more width: nothing there may rise above 36% of the height. From this
-     crop that is about 190px more sky, and 310px more width to hold the
-     proportion at 1.78. Final size 3200x1800. */
+     The cost is the bottom of the picture: the frame reaches 77% of its
+     height, so the grill is out. Fitting both would need the sky deeper over
+     the left third — nothing above 36% of the height in the band from 6% to
+     35% of the width — which is about 190px more sky and 310px more width on
+     this crop, final size 3200x1800. */
   .shot[data-key="hacemos"] {
-    --size: auto 85%;
-    --pos: 100% 100%;
+    --size: auto 130%;
+    --pos: 50% 0%;
   }
 
   /* The term is the nav button, which is not a heading element. Each block
@@ -363,13 +364,18 @@
 
     /* A portrait window on the centre of this frame is the cook's black hat,
        and the copy runs to y 331 of 812 here, so the words land on his head.
-       Panned to the right edge instead, where the sky sits above the far
-       trees rather than above a person. Swept every position from 50% to
-       100% at 16px tiles: only the right edge clears 4.5:1 (7.06:1, 0 of 375
-       tiles failing); 90% still leaves 2 failures. `cover` needs no oversize
-       now, and at this aspect it is also the widest view the phone can get. */
+       Panned right, and oversized a little so the window is narrower than a
+       quarter of the picture.
+
+       Swept every horizontal position from 50% to 100% against three sizes
+       at 16px tiles. At the photograph's own size only the far right edge
+       clears 4.5:1, and that edge is lawn and a corner of the building —
+       no cooks at all. At 120% the window is narrow enough that 85% clears
+       comfortably (7.74:1, 0 of 375 cells) and lands on the right-hand cook
+       and the start of the grill, which is what this frame is about. */
     .shot[data-key="hacemos"] {
-      --pos: 100% 0%;
+      --size: auto 120%;
+      --pos: 85% 0%;
     }
 
     /* Portrait crops these photos sideways, so `cover` leaves no vertical
