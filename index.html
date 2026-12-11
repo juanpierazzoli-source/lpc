@@ -264,25 +264,25 @@
   /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
      --bg until their own images arrive, exactly as the showcase works.
 
-     This photograph is shown whole rather than cropped to the frame. It is
-     1440x900 and its sky is shallow — the roofline sits at 30% of the height,
-     while the copy runs to 35% — so any framing that fills the viewport puts
-     the last lines of the list on the building. Measured per rendered line of
-     type rather than over the block's bounding box (short lines leave empty
-     space on the right that flatters the average): full bleed scores 2.94:1
-     at 1512x850, and fitting the frame height scores 2.57:1. Both need 4.5:1.
+     This photograph is shown whole rather than cropped to the frame. At
+     2000x1112 its proportion (1.799) is wide enough that `cover` would keep
+     the full height on any ordinary screen, but its sky is uneven: measured
+     in 8px tiles, the backdrop clears 4.5:1 down to 41.7% of the height on
+     the right, and only to 25.2% under the left third, where the trees rise.
+     The copy runs to 34.4% of the frame height. So at full bleed the list
+     lands on those trees — 2.13:1 at 1512x850, 2.32:1 at 1280x800.
 
-     At 90% of the frame height the picture clears the type altogether and
-     sits in the bottom-right corner. Verified at 1280x800, 1512x850,
-     1920x1080 and 2560x1440: the worst line anywhere is 7.22:1, with no
-     failing cells. 95% fails at the two smaller widths, so 90% is the
-     largest size that holds.
+     At 85% of the frame height the picture clears the type and sits in the
+     bottom-right corner. Verified at 1280x800, 1512x850, 1920x1080 and
+     2560x1440: worst line anywhere 9.47:1, no failing cells. 90% fails at
+     1280x800 and 95% at three of the four widths, so 85% is the ceiling.
 
-     A full-bleed version would need the photograph re-exported wider AND
-     with more sky — roughly 3024x1700, same bottom, about 140px more sky —
-     not this crop scaled up. */
+     To go full bleed the photograph needs more sky over its LEFT third, not
+     more width: nothing there may rise above 36% of the height. From this
+     crop that is about 190px more sky, and 310px more width to hold the
+     proportion at 1.78. Final size 3200x1800. */
   .shot[data-key="hacemos"] {
-    --size: auto 90%;
+    --size: auto 85%;
     --pos: 100% 100%;
   }
 
