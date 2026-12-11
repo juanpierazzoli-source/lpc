@@ -270,21 +270,26 @@
      the left third, where the trees rise. Shown at its own size the copy runs
      to 34.4% of the frame height and lands on those trees — 2.13:1.
 
-     Oversizing to 130% and pinning to the top fixes that without any white:
-     the copy then covers only 26% of the picture's height, which is inside
-     the sky everywhere across the width. Swept 100% to 160% against three
-     vertical positions at 1280x800, 1512x850, 1920x1080 and 2560x1440; this
-     is the largest view of the photograph that clears 4.5:1 at every width
-     (worst line 7.07:1, no failing cells). Below 130% nothing passes.
+     Oversizing and pinning to the top fixes that without any white: the
+     bigger the picture is drawn, the smaller the share of its height the copy
+     covers, which lifts the words into the sky. At 120% the copy covers 29%
+     of the picture instead of 34.4%.
 
-     The cost is the bottom of the picture: the frame reaches 77% of its
-     height, so the grill is out. Fitting both would need the sky deeper over
-     the left third — nothing above 36% of the height in the band from 6% to
-     35% of the width — which is about 190px more sky and 310px more width on
-     this crop, final size 3200x1800. */
+     Swept size against horizontal position together at 1280x800, 1512x850,
+     1920x1080 and 2560x1440. Panning right matters as much as the size does,
+     because the trees are on the left: at 120% centred nothing passes, while
+     120% at 85% clears everywhere (worst line 5.81:1, no failing cells).
+     Below 120% nothing passes at any position. This is the largest view of
+     the photograph that stays legible — 83% of its height.
+
+     The lever is the sky over the left third. Each point of sky there buys
+     back picture: 29% of the height would let this sit at 120%, 31% at 110%,
+     34.4% at 100%, which is the whole photograph with no crop beyond what the
+     window's own proportion takes. This crop has 25.2%. Reaching 34.4% means
+     about 190px more sky and 310px more width here, final size 3200x1800. */
   .shot[data-key="hacemos"] {
-    --size: auto 130%;
-    --pos: 50% 0%;
+    --size: auto 120%;
+    --pos: 85% 0%;
   }
 
   /* The term is the nav button, which is not a heading element. Each block
