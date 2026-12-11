@@ -212,7 +212,13 @@
   .copy {
     position: absolute;
     z-index: 2;
-    top: clamp(4.5rem, 7.5vw, 9rem);
+    /* Measured off the nav rather than the viewport: the gap under the nav is
+       twice the gap above it. The bar's own padding is 1.7rem and the nav's
+       line ends at 51px, so 2 x 25px of air puts the copy at 101px = 6.3rem.
+       In rem, not vw, because the nav above it is in rem too — a vw value
+       made the gap breathe from 36px at 1280 to 101px at 2560 while the nav
+       stayed put. The phone already follows the rule at 6.5rem. */
+    top: 6.3rem;
     left: var(--gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
