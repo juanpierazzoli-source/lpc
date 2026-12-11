@@ -270,32 +270,13 @@
   /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
      --bg until their own images arrive, exactly as the showcase works.
 
-     Full bleed, as the rest of the site is. The photograph is 2000x1112 and
-     its sky is uneven: measured per column in 8px tiles, the backdrop clears
-     4.5:1 down to 41.7% of the height on the right but only to 25.2% under
-     the left third, where the trees rise. Shown at its own size the copy runs
-     to 34.4% of the frame height and lands on those trees — 2.13:1.
-
-     Oversizing and pinning to the top fixes that without any white: the
-     bigger the picture is drawn, the smaller the share of its height the copy
-     covers, which lifts the words into the sky. At 120% the copy covers 29%
-     of the picture instead of 34.4%.
-
-     Swept size against horizontal position together at 1280x800, 1512x850,
-     1920x1080 and 2560x1440. Panning right matters as much as the size does,
-     because the trees are on the left: at 120% centred nothing passes, while
-     120% at 85% clears everywhere (worst line 5.81:1, no failing cells).
-     Below 120% nothing passes at any position. This is the largest view of
-     the photograph that stays legible — 83% of its height.
-
-     The lever is the sky over the left third. Each point of sky there buys
-     back picture: 29% of the height would let this sit at 120%, 31% at 110%,
-     34.4% at 100%, which is the whole photograph with no crop beyond what the
-     window's own proportion takes. This crop has 25.2%. Reaching 34.4% means
-     about 190px more sky and 310px more width here, final size 3200x1800. */
+     Shown whole, at its own framing. The photograph is a true 16:9 (1.7778),
+     so `cover` fills the viewport without cropping anything on a 16:9 screen
+     and takes only a tenth of the width on a 16:10 one. No oversizing, no
+     panning: what the file holds is what the screen shows. */
   .shot[data-key="hacemos"] {
-    --size: auto 120%;
-    --pos: 85% 0%;
+    --size: cover;
+    --pos: center;
   }
 
   /* The term is the nav button, which is not a heading element. Each block
