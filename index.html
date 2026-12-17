@@ -277,8 +277,8 @@
     background: var(--bg);
   }
 
-  /* Only "Qué hacemos" has a photo so far; the other three terms fall back to
-     --bg until their own images arrive, exactly as the showcase works.
+  /* "¿Cómo trabajamos?" has no photo yet and falls back to --bg until its own
+     image arrives, exactly as the showcase works.
 
      Shown whole, at its own framing. The photograph is a true 16:9 (1.7778),
      so `cover` fills the viewport without cropping anything on a 16:9 screen
@@ -402,6 +402,16 @@
       --pos: 50% 10%;
     }
 
+    /* Lowered so the loaves start clear of the last line of copy. `cover` has
+       no vertical slack here, so the picture is sized up from its top edge.
+       The floor is in rem because the copy above it is too: on a short
+       viewport (Safari with its bars out) a percentage alone would pull the
+       bread back up into the text. */
+    .shot[data-key="pan"] {
+      --size: auto max(114%, 60rem);
+      --pos: 40% 0%;
+    }
+
     /* Panned right onto the steak; the plate rim keeps the copy legible. */
     .shot[data-key="carne"] {
       --size: auto 130%;
@@ -432,6 +442,18 @@
     .block ul.defs b { display: block; }
 
     .block ul.defs li + li { margin-top: 0.55rem; }
+  }
+
+  /* Phone photos: portrait 1170x2532 frames (390x844 at 3x) composed with the
+     copy over their open upper part. Held by the top edge, so a shorter
+     viewport trims the bottom and the copy keeps its place on the picture.
+     Wider shapes, such as a portrait tablet, stay on the landscape photo. */
+  @media (max-width: 768px) and (max-aspect-ratio: 7/10) {
+    #about .shot {
+      --size: cover;
+      --pos: center top;
+      background-image: var(--img-phone, var(--img, none));
+    }
   }
 </style>
 </head>
@@ -471,9 +493,9 @@
 
   <section class="screen" id="about">
     <div class="stage">
-      <div class="shot" data-key="somos" style="--img: url('assets/img/somos.jpg')"></div>
-      <div class="shot" data-key="hacemos" style="--img: url('assets/img/parrilla.jpg')"></div>
-      <div class="shot" data-key="valores" style="--img: url('assets/img/despiece.jpg')"></div>
+      <div class="shot" data-key="somos" style="--img: url('assets/img/somos.jpg'); --img-phone: url('assets/img/somos-cel.jpg')"></div>
+      <div class="shot" data-key="hacemos" style="--img: url('assets/img/parrilla.jpg'); --img-phone: url('assets/img/parrilla-cel.jpg')"></div>
+      <div class="shot" data-key="valores" style="--img: url('assets/img/despiece.jpg'); --img-phone: url('assets/img/despiece-cel.jpg')"></div>
       <div class="shot" data-key="trabajamos"></div>
     </div>
 
