@@ -275,6 +275,16 @@
     overflow: hidden;
     color: var(--ink);
     background: var(--bg);
+    transition: color 300ms ease;
+  }
+
+  /* The landscape trabajamos photo is dark behind the copy, so nav and copy
+     flip to white over it, as the showcase does over "pan". Phones show the
+     portrait photo instead, whose copy sits on a light sky, and keep the ink. */
+  @media not ((max-width: 768px) and (max-aspect-ratio: 7/10)) {
+    #about.on-dark {
+      color: #ffffff;
+    }
   }
 
   /* Each term has its own photo; a term without one falls back to --bg,
@@ -719,6 +729,7 @@
   // in place. Nothing opens, nothing stacks, so none of the pointer bookkeeping
   // the old accordion needed applies — hover, focus and click all just select,
   // and a touch screen gets the same behaviour through click alone.
+  var about = document.getElementById('about');
   var aboutButtons = Array.prototype.slice.call(document.querySelectorAll('#about .nav button'));
   var aboutBlocks = Array.prototype.slice.call(document.querySelectorAll('#about .copy > *'));
   var aboutShots = Array.prototype.slice.call(document.querySelectorAll('#about .shot'));
@@ -727,6 +738,7 @@
     aboutButtons.forEach(function (b) { b.classList.toggle('is-active', b.dataset.key === key); });
     aboutBlocks.forEach(function (d) { d.classList.toggle('is-active', d.dataset.key === key); });
     aboutShots.forEach(function (s) { s.classList.toggle('is-active', s.dataset.key === key); });
+    about.classList.toggle('on-dark', key === 'trabajamos');
   }
 
   aboutButtons.forEach(function (b) {
