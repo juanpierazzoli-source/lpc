@@ -453,12 +453,19 @@
   /* Phone photos: portrait 1170x2532 frames (390x844 at 3x) composed with the
      copy over their open upper part. Held by the top edge, so a shorter
      viewport trims the bottom and the copy keeps its place on the picture.
-     Wider shapes, such as a portrait tablet, stay on the landscape photo. */
+     Wider shapes, such as a portrait tablet, stay on the landscape photo.
+     Any shot in either section opts in by carrying --img-phone; the rest keep
+     the landscape photo and their own mobile framing above.
+
+     carne-cel is cut from the landscape carne photo by code: the plate starts
+     at the very top of that frame, so its out-of-focus marble was mirrored
+     upward to push the steak clear of the copy (source: FOTOS/carne_celular). */
   @media (max-width: 768px) and (max-aspect-ratio: 7/10) {
-    #about .shot {
+    .shot { background-image: var(--img-phone, var(--img, none)); }
+
+    .shot[style*="--img-phone"] {
       --size: cover;
       --pos: center top;
-      background-image: var(--img-phone, var(--img, none));
     }
   }
 </style>
@@ -485,7 +492,7 @@
     <div class="stage">
       <div class="shot" data-key="milanesas" style="--img: url('assets/img/milanesas.jpg')"></div>
       <div class="shot" data-key="pan" style="--img: url('assets/img/pan.jpg')"></div>
-      <div class="shot" data-key="carne" style="--img: url('assets/img/carne.jpg')"></div>
+      <div class="shot" data-key="carne" style="--img: url('assets/img/carne.jpg'); --img-phone: url('assets/img/carne-cel.jpg')"></div>
       <div class="shot" data-key="campo" style="--img: url('assets/img/campo.jpg')"></div>
 
       <div class="copy">
