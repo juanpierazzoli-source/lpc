@@ -359,6 +359,81 @@
     white-space: nowrap;
   }
 
+  /* ---------- Screen 4: the team, a row that runs past the right edge ---------- */
+
+  /* One portrait per nav column, starting on the copy line. The row is not
+     held by the right margin: it runs to the window's edge, so whenever there
+     are more people than columns the next portrait shows cut by the edge,
+     which is what tells the visitor the row moves. Each step is one column
+     plus one gap, so after a move the portraits sit on the columns again. */
+  #team {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* A title in the nav's place and type, not a button: nothing to pick. */
+  #team .nav h2 {
+    margin: 0;
+    font-size: clamp(1rem, 1.5vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .reel {
+    /* Track percentages are of the padded box, so the gutters are already out. */
+    --col: calc((100% - 3rem) / 4);
+    position: absolute;
+    top: 6.3rem;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-auto-flow: column;
+    /* A short window caps the portrait by height, so it never runs off the
+       bottom; there the portraits are narrower than a column. */
+    grid-auto-columns: min(var(--col), calc((100dvh - 8.3rem) * 602 / 811));
+    gap: 1rem;
+    padding: 0 var(--gutter);
+    margin: 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .reel::-webkit-scrollbar { display: none; }
+
+  .reel li {
+    scroll-snap-align: start;
+  }
+
+  .reel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 602 / 811;
+    object-fit: cover;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  /* Set by JS while a mouse drags the row: snap would fight the hand. */
+  .reel.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+
+  html.glide .reel.can-move { cursor: grab; }
+
+  .reel:focus { outline: none; }
+
+  .reel:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
   /* ---------- Mobile ---------- */
 
   @media (max-width: 768px) {
@@ -377,7 +452,8 @@
       row-gap: 0.4rem;
     }
 
-    .nav button { font-size: 1.35rem; }
+    .nav button,
+    #team .nav h2 { font-size: 1.35rem; }
 
     .copy {
       top: 6.5rem;
@@ -450,6 +526,13 @@
     .block ul.defs b { display: block; }
 
     .block ul.defs li + li { margin-top: 0.55rem; }
+
+    /* About three quarters of the width per portrait, so the next one always
+       shows past the right edge and the finger knows to swipe. */
+    .reel {
+      top: 6.5rem;
+      grid-auto-columns: min(72vw, calc((100dvh - 8.5rem) * 602 / 811));
+    }
   }
 
   /* Phone photos: portrait 1170x2532 frames (390x844 at 3x) composed with the
@@ -577,6 +660,21 @@
     </div>
   </section>
 
+  <section class="screen" id="team" aria-labelledby="team-title">
+    <header class="bar">
+      <nav class="nav">
+        <h2 id="team-title">equipo</h2>
+      </nav>
+    </header>
+
+    <ul class="reel" tabindex="0" aria-label="Integrantes del equipo">
+      <li><img src="assets/img/equipo-01.jpg" width="602" height="811" alt="Integrante del equipo con una gallina en brazos, en el campo." loading="lazy"></li>
+      <li><img src="assets/img/equipo-02.jpg" width="602" height="811" alt="Cocinera del equipo revolviendo una olla al aire libre." loading="lazy"></li>
+      <li><img src="assets/img/equipo-03.jpg" width="602" height="811" alt="Cocinero del equipo de brazos cruzados, con chaqueta blanca." loading="lazy"></li>
+      <li><img src="assets/img/equipo-04.jpg" width="602" height="811" alt="Integrante del equipo sonriendo, con un suéter oscuro." loading="lazy"></li>
+    </ul>
+  </section>
+
 <script>
 (function () {
   var intro = document.getElementById('intro');
@@ -656,6 +754,65 @@
 
   selectAbout('somos');
 
+  // ---------- Screen 4: the team row ----------
+  //
+  // Touch and trackpads scroll the row natively, with snap. A mouse can also
+  // drag it; on release the row settles on the nearest portrait. The arrow
+  // keys move one portrait at a time once the row has focus.
+  var reel = document.querySelector('.reel');
+
+  function reelStep() {
+    var items = reel.children;
+    return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : reel.clientWidth;
+  }
+
+  function reelCheck() {
+    reel.classList.toggle('can-move', reel.scrollWidth > reel.clientWidth + 2);
+  }
+
+  reelCheck();
+  window.addEventListener('resize', reelCheck);
+
+  var drag = null;
+
+  reel.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !reel.classList.contains('can-move')) return;
+    drag = { x: e.clientX, left: reel.scrollLeft, moved: false };
+    reel.setPointerCapture(e.pointerId);
+  });
+
+  reel.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 4) return;
+    drag.moved = true;
+    reel.classList.add('is-dragging');
+    reel.scrollLeft = drag.left - dx;
+  });
+
+  function release() {
+    if (!drag) return;
+    var step = reelStep();
+    var from = drag.left;
+    var to = reel.scrollLeft;
+    drag = null;
+    // A small push is enough to move one portrait in that direction.
+    var target = Math.abs(to - from) > step * 0.15
+      ? (to > from ? Math.ceil(to / step) : Math.floor(to / step)) * step
+      : Math.round(to / step) * step;
+    reel.classList.remove('is-dragging');
+    reel.scrollTo({ left: target, behavior: 'smooth' });
+  }
+
+  reel.addEventListener('pointerup', release);
+  reel.addEventListener('pointercancel', release);
+
+  reel.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    reel.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * reelStep(), behavior: 'smooth' });
+  });
+
   // ---------- Section-to-section travel ----------
   //
   // CSS scroll-snap decides WHERE a scroll lands but not HOW LONG it takes;
@@ -720,11 +877,16 @@
 
     window.addEventListener('wheel', function (e) {
       if (e.ctrlKey) return;   // pinch-zoom, not a scroll
-      e.preventDefault();
 
       var now = performance.now();
       var quiet = now - lastWheel;
       lastWheel = now;
+
+      // A sideways swipe over the team row belongs to the row: let the
+      // browser scroll it, and keep the page where it is.
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.target.closest && e.target.closest('.reel')) return;
+
+      e.preventDefault();
 
       // Trackpad inertia keeps firing after the finger lifts. Only a gesture
       // that begins after a real pause counts, so one flick moves one stop.
