@@ -309,6 +309,9 @@
     --pos: center;
   }
 
+  /* The one-word forms of screen 3's terms are for phones only. */
+  .term-short { display: none; }
+
   /* The term is the nav button, which is not a heading element. Each block
      repeats it for the document outline and for screen readers, out of sight. */
   .sr-only {
@@ -424,23 +427,22 @@
       --pos: 85% 0%;
     }
 
-    /* Two to a row, like the showcase above. Screen 3's terms are phrases
-       rather than single words, so they need their own size to hold one line
-       each: "¿cómo trabajamos?" measures 216px at the shared 1.35rem against
-       a 147px column at 375 wide, so it wrapped and left the second row
-       ragged.
+    /* Two to a row, like the showcase above, and at the showcase's own size.
+       Screen 3's terms are questions ("¿cómo trabajamos?" runs 205px against
+       a 147px column at 360 wide), so on a phone each shows a one-word form
+       instead of shrinking the whole nav: "trabajamos", the longest, is 115px.
+       The question stays in the button for screen readers, out of sight; the
+       short word is hidden from them so the name is not read twice. */
+    #about .term-long {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
 
-       The size tracks the column instead of the viewport, because that is
-       what the term has to fit inside. A column is (100vw - 2*7vw gutter
-       - 1rem gap) / 2 = 43vw - 8px, and the longest term runs 9.29x its own
-       font size, so the widest type that still holds one line is
-       (43vw - 8.9px) / 9.29. The 4.35vw - 0.9px below is that, with 6% kept
-       back for font rounding. Verified from 320 to 768.
-
-       No `top` override goes with this: a two-row nav is short enough that
-       screen 3's copy starts at the same height as the showcase's, which is
-       the whole point — scrolling between the two, nothing moves. */
-    #about .nav button { font-size: clamp(0.8rem, calc(4.35vw - 0.9px), 1.25rem); }
+    #about .term-short { display: inline; }
 
     /* Narrow column: the term gets its own line and the definition sits
        under it. The items then need real air between them, otherwise one
@@ -516,10 +518,10 @@
 
     <header class="bar">
       <nav class="nav">
-        <button type="button" data-key="somos">¿quiénes somos?</button>
-        <button type="button" data-key="hacemos">¿qué hacemos?</button>
+        <button type="button" data-key="somos"><span class="term-long">¿quiénes somos?</span><span class="term-short" aria-hidden="true">somos</span></button>
+        <button type="button" data-key="hacemos"><span class="term-long">¿qué hacemos?</span><span class="term-short" aria-hidden="true">hacemos</span></button>
         <button type="button" data-key="valores">valores</button>
-        <button type="button" data-key="trabajamos">¿cómo trabajamos?</button>
+        <button type="button" data-key="trabajamos"><span class="term-long">¿cómo trabajamos?</span><span class="term-short" aria-hidden="true">trabajamos</span></button>
       </nav>
     </header>
 
