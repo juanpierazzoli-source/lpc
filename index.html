@@ -371,15 +371,6 @@
     overflow: hidden;
   }
 
-  /* A title in the nav's place and type, not a button: nothing to pick. */
-  #team .nav h2 {
-    margin: 0;
-    font-size: clamp(1rem, 1.5vw, 1.85rem);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1;
-  }
-
   .reel {
     /* Track percentages are of the padded box, so the gutters are already out. */
     --col: calc((100% - 3rem) / 4);
@@ -452,8 +443,7 @@
       row-gap: 0.4rem;
     }
 
-    .nav button,
-    #team .nav h2 { font-size: 1.35rem; }
+    .nav button { font-size: 1.35rem; }
 
     .copy {
       top: 6.5rem;
@@ -660,13 +650,7 @@
     </div>
   </section>
 
-  <section class="screen" id="team" aria-labelledby="team-title">
-    <header class="bar">
-      <nav class="nav">
-        <h2 id="team-title">equipo</h2>
-      </nav>
-    </header>
-
+  <section class="screen" id="team" aria-label="Equipo">
     <ul class="reel" tabindex="0" aria-label="Integrantes del equipo">
       <li><img src="assets/img/equipo-01.jpg" width="602" height="811" alt="Integrante del equipo con una gallina en brazos, en el campo." loading="lazy"></li>
       <li><img src="assets/img/equipo-02.jpg" width="602" height="811" alt="Cocinera del equipo revolviendo una olla al aire libre." loading="lazy"></li>
