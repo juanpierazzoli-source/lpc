@@ -34,6 +34,14 @@
     /* The breathing room a section leaves at its own edge. One token, so the
        gap above "Quiénes somos" and the gap above the team photo stay equal. */
     --section-gap: 1.7rem;
+    /* Type scale: the nav is the copy times the golden ratio, at every width.
+       The copy keeps its 15.2px floor, the smallest that reads well over a
+       photograph, so the scale grows from it rather than shrinking it. */
+    --copy-size: clamp(0.95rem, 1vw, 1.25rem);
+    --nav-size: calc(var(--copy-size) * 1.618);
+    /* Where the copy (and the team row) starts: the end of the nav's line plus
+       a fixed band of air, so a larger nav pushes the copy down with it. */
+    --copy-top: calc(1.7rem + var(--nav-size) + 3.25rem);
   }
 
   * { box-sizing: border-box; }
@@ -157,7 +165,7 @@
     font: inherit;
     justify-self: start;
     color: currentColor;
-    font-size: clamp(1rem, 1.5vw, 1.85rem);
+    font-size: var(--nav-size);
     font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1;
@@ -212,13 +220,8 @@
   .copy {
     position: absolute;
     z-index: 2;
-    /* Measured off the nav rather than the viewport: the gap under the nav is
-       twice the gap above it. The bar's own padding is 1.7rem and the nav's
-       line ends at 51px, so 2 x 25px of air puts the copy at 101px = 6.3rem.
-       In rem, not vw, because the nav above it is in rem too — a vw value
-       made the gap breathe from 36px at 1280 to 101px at 2560 while the nav
-       stayed put. The phone already follows the rule at 6.5rem. */
-    top: 6.3rem;
+    /* Measured off the nav rather than the viewport: see --copy-top. */
+    top: var(--copy-top);
     left: var(--gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -245,7 +248,7 @@
     max-width: 52ch;
     margin: 0;
     color: inherit;
-    font-size: clamp(0.95rem, 1vw, 1.25rem);
+    font-size: var(--copy-size);
     line-height: 1.5;
     opacity: 0;
     visibility: hidden;
@@ -385,14 +388,14 @@
     /* Track percentages are of the padded box, so the gutters are already out. */
     --col: calc((100% - 3rem) / 4);
     position: absolute;
-    top: 6.3rem;
+    top: var(--copy-top);
     left: 0;
     right: 0;
     display: grid;
     grid-auto-flow: column;
     /* A short window caps the portrait by height, so it never runs off the
        bottom; there the portraits are narrower than a column. */
-    grid-auto-columns: min(var(--col), calc((100dvh - 8.3rem) * 602 / 811));
+    grid-auto-columns: min(var(--col), calc((100dvh - var(--copy-top) - 2rem) * 602 / 811));
     gap: 1rem;
     padding: 0 var(--gutter);
     margin: 0;
@@ -441,6 +444,9 @@
     :root {
       --gutter: 7vw;
       --section-gap: 1.4rem;
+      --copy-size: 0.95rem;
+      /* Two rows of nav: bar padding, two lines and the row gap, then air. */
+      --copy-top: calc(1.4rem + 2 * var(--nav-size) + 0.4rem + 2rem);
     }
 
     .logo { width: min(52vmin, 320px); }
@@ -453,15 +459,10 @@
       row-gap: 0.4rem;
     }
 
-    .nav button { font-size: 1.35rem; }
-
     .copy {
-      top: 6.5rem;
       right: var(--gutter);
       width: auto;
     }
-
-    .copy > * { font-size: 0.95rem; }
 
     /* A portrait window on the centre of this frame is the cook's black hat,
        and the copy runs to y 331 of 812 here, so the words land on his head.
@@ -530,8 +531,7 @@
     /* About three quarters of the width per portrait, so the next one always
        shows past the right edge and the finger knows to swipe. */
     .reel {
-      top: 6.5rem;
-      grid-auto-columns: min(72vw, calc((100dvh - 8.5rem) * 602 / 811));
+      grid-auto-columns: min(72vw, calc((100dvh - var(--copy-top) - 2rem) * 602 / 811));
     }
   }
 
