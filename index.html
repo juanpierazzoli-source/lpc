@@ -372,70 +372,71 @@
     white-space: nowrap;
   }
 
-  /* ---------- Screen 4: the team, a row that runs past the right edge ---------- */
+  /* ---------- Screen 4: the team — one person for now ---------- */
 
-  /* One portrait per nav column, starting on the copy line. The row is not
-     held by the right margin: it runs to the window's edge, so whenever there
-     are more people than columns the next portrait shows cut by the edge,
-     which is what tells the visitor the row moves. Each step is one column
-     plus one gap, so after a move the portraits sit on the columns again. */
+  /* On the showcase's grid: the portrait fills the nav's first column from
+     the copy line, and the text starts on the second column, under the
+     second nav term, running across columns two and three. */
   #team {
     position: relative;
     overflow: hidden;
   }
 
-  .reel {
-    /* Track percentages are of the padded box, so the gutters are already out. */
+  .person {
     --col: calc((100% - 3rem) / 4);
     position: absolute;
     top: var(--copy-top);
-    left: 0;
-    right: 0;
+    left: var(--gutter);
+    right: var(--gutter);
     display: grid;
-    grid-auto-flow: column;
-    /* A short window caps the portrait by height, so it never runs off the
-       bottom; there the portraits are narrower than a column. */
-    grid-auto-columns: min(var(--col), calc((100dvh - var(--copy-top) - 2rem) * 602 / 811));
-    gap: 1rem;
-    padding: 0 var(--gutter);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 1rem;
+    align-items: start;
     margin: 0;
-    list-style: none;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--gutter);
-    scrollbar-width: none;
   }
 
-  .reel::-webkit-scrollbar { display: none; }
-
-  .reel li {
-    scroll-snap-align: start;
-  }
-
-  .reel img {
+  .person img {
+    grid-column: 1;
     display: block;
     width: 100%;
+    /* A short window caps the portrait by height so it stays on screen. */
+    max-height: calc(100dvh - var(--copy-top) - 2rem);
     height: auto;
     aspect-ratio: 602 / 811;
     object-fit: cover;
-    -webkit-user-drag: none;
-    user-select: none;
   }
 
-  /* Set by JS while a mouse drags the row: snap would fight the hand. */
-  .reel.is-dragging {
-    scroll-snap-type: none;
-    cursor: grabbing;
+  .person .bio {
+    grid-column: 2 / span 2;
+    font-size: var(--copy-size);
+    line-height: 1.5;
   }
 
-  html.glide .reel.can-move { cursor: grab; }
+  .bio h2 {
+    margin: 0;
+    font-size: var(--nav-size);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
 
-  .reel:focus { outline: none; }
+  .bio .role {
+    margin: 0;
+    font-weight: 700;
+  }
 
-  .reel:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 4px;
+  .bio ul {
+    margin: 1.5em 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bio li {
+    text-wrap: pretty;
+  }
+
+  .bio li + li {
+    margin-top: 1.5em;
   }
 
   /* ---------- Mobile ---------- */
@@ -528,10 +529,41 @@
 
     .block ul.defs li + li { margin-top: 0.55rem; }
 
-    /* About three quarters of the width per portrait, so the next one always
-       shows past the right edge and the finger knows to swipe. */
-    .reel {
-      grid-auto-columns: min(72vw, calc((100dvh - var(--copy-top) - 2rem) * 602 / 811));
+    /* Phones: two columns. The portrait takes the first, the name sits
+       beside it, and the list runs the full width underneath. The text is
+       longer than a phone screen allows, so this one screen grows to fit
+       and scrolls on past its edge. */
+    #team {
+      height: auto;
+      min-height: 100dvh;
+      padding-bottom: 3rem;
+    }
+
+    .person {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      padding: var(--copy-top) var(--gutter) 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .person img { max-height: none; }
+
+    .person .bio { display: contents; }
+
+    .bio header {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .bio ul {
+      grid-column: 1 / -1;
+      margin-top: 1.5rem;
+      /* A second resting point at the end of the list, so the page's snap
+         can reach the part of this screen that runs past the window. */
+      scroll-snap-align: end;
+      scroll-margin-bottom: 3rem;
     }
   }
 
@@ -660,13 +692,25 @@
     </div>
   </section>
 
-  <section class="screen" id="team" aria-label="Equipo">
-    <ul class="reel" tabindex="0" aria-label="Integrantes del equipo">
-      <li><img src="assets/img/equipo-01.jpg" width="602" height="811" alt="Integrante del equipo con una gallina en brazos, en el campo." loading="lazy"></li>
-      <li><img src="assets/img/equipo-02.jpg" width="602" height="811" alt="Cocinera del equipo revolviendo una olla al aire libre." loading="lazy"></li>
-      <li><img src="assets/img/equipo-03.jpg" width="602" height="811" alt="Cocinero del equipo de brazos cruzados, con chaqueta blanca." loading="lazy"></li>
-      <li><img src="assets/img/equipo-04.jpg" width="602" height="811" alt="Integrante del equipo sonriendo, con un suéter oscuro." loading="lazy"></li>
-    </ul>
+  <section class="screen" id="team" aria-labelledby="team-name">
+    <article class="person">
+      <img src="assets/img/christian.jpg" width="602" height="811" alt="Christian Petersen en el campo, con una gallina en brazos." loading="lazy">
+      <div class="bio">
+        <header>
+          <h2 id="team-name">Christian Petersen</h2>
+          <p class="role">Chef, conductor y empresario</p>
+        </header>
+        <ul>
+          <li>Cocina profesionalmente desde 1986.</li>
+          <li>Se formó en Le Cordon Bleu (París), se especializó en Ritz Escoffier y siguió en The Culinary Institute of America.</li>
+          <li>En 1994 ganó el primer premio del concurso de cocina de Miguel Brascó, con Gato Dumas como jurado.</li>
+          <li>Tiene más de 25 años en televisión gastronómica: Los Petersen Gourmet, Maestros del Asado, Parrilla para todos los días y recorridos por la Argentina, Chile y México.</li>
+          <li>Fue jurado de El gran premio de la cocina (El Trece) desde 2018.</li>
+          <li>Participó de varios programas culinarios que ganaron varios premios Martín Fierro.</li>
+          <li>Es autor de Carne y Fuego (2020), ¡Al Hueso! (2022) y Milanesas (2025).</li>
+        </ul>
+      </div>
+    </article>
   </section>
 
 <script>
@@ -750,65 +794,6 @@
 
   selectAbout('somos');
 
-  // ---------- Screen 4: the team row ----------
-  //
-  // Touch and trackpads scroll the row natively, with snap. A mouse can also
-  // drag it; on release the row settles on the nearest portrait. The arrow
-  // keys move one portrait at a time once the row has focus.
-  var reel = document.querySelector('.reel');
-
-  function reelStep() {
-    var items = reel.children;
-    return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : reel.clientWidth;
-  }
-
-  function reelCheck() {
-    reel.classList.toggle('can-move', reel.scrollWidth > reel.clientWidth + 2);
-  }
-
-  reelCheck();
-  window.addEventListener('resize', reelCheck);
-
-  var drag = null;
-
-  reel.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || !reel.classList.contains('can-move')) return;
-    drag = { x: e.clientX, left: reel.scrollLeft, moved: false };
-    reel.setPointerCapture(e.pointerId);
-  });
-
-  reel.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    var dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) < 4) return;
-    drag.moved = true;
-    reel.classList.add('is-dragging');
-    reel.scrollLeft = drag.left - dx;
-  });
-
-  function release() {
-    if (!drag) return;
-    var step = reelStep();
-    var from = drag.left;
-    var to = reel.scrollLeft;
-    drag = null;
-    // A small push is enough to move one portrait in that direction.
-    var target = Math.abs(to - from) > step * 0.15
-      ? (to > from ? Math.ceil(to / step) : Math.floor(to / step)) * step
-      : Math.round(to / step) * step;
-    reel.classList.remove('is-dragging');
-    reel.scrollTo({ left: target, behavior: 'smooth' });
-  }
-
-  reel.addEventListener('pointerup', release);
-  reel.addEventListener('pointercancel', release);
-
-  reel.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault();
-    reel.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * reelStep(), behavior: 'smooth' });
-  });
-
   // ---------- Section-to-section travel ----------
   //
   // CSS scroll-snap decides WHERE a scroll lands but not HOW LONG it takes;
@@ -877,10 +862,6 @@
       var now = performance.now();
       var quiet = now - lastWheel;
       lastWheel = now;
-
-      // A sideways swipe over the team row belongs to the row: let the
-      // browser scroll it, and keep the page where it is.
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.target.closest && e.target.closest('.reel')) return;
 
       e.preventDefault();
 
