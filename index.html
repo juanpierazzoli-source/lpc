@@ -72,6 +72,7 @@
     html { scroll-behavior: auto; }
     .copy > *,
     .copy > .is-active { transition: none; }
+    .bio dd a { transition: none; }
   }
 
   /* dvh, not svh. svh is the height the window has with the browser bars
@@ -471,6 +472,35 @@
 
   .bio dd { margin: 0; }
 
+  /* Each book leads to its publisher. The whole entry is the link and grows a
+     touch under the pointer, from its left edge so it stays on the column.
+     The padding gives a finger the full row; the margin takes it back out of
+     the layout. */
+  .bio dd a {
+    display: inline-block;
+    margin: -0.2rem 0;
+    padding: 0.2rem 0;
+    color: inherit;
+    text-decoration: none;
+    transform-origin: left center;
+    transition: transform 300ms ease;
+  }
+
+  .bio dd a cite {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .bio dd a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .bio dd a:hover { transform: scale(1.07); }
+  }
+
   /* ---------- Mobile ---------- */
 
   @media (max-width: 768px) {
@@ -738,9 +768,9 @@
           <dt>1994</dt><dd>Primer premio en el concurso de Miguel Brascó, con Gato Dumas como jurado</dd>
           <dt>1999</dt><dd><cite>Los Petersen Gourmet</cite>, en televisión</dd>
           <dt>2018</dt><dd>Jurado de <cite>El gran premio de la cocina</cite></dd>
-          <dt>2020</dt><dd><cite>Carne y Fuego</cite>, libro</dd>
-          <dt>2022</dt><dd><cite>¡Al Hueso!</cite>, libro</dd>
-          <dt>2025</dt><dd><cite>Milanesas</cite>, libro</dd>
+          <dt>2020</dt><dd><a href="https://www.planetadelibros.com.ar/libro-carne-y-fuego/309469" target="_blank" rel="noopener"><cite>Carne y Fuego</cite>, libro</a></dd>
+          <dt>2022</dt><dd><a href="https://www.planetadelibros.com.ar/libro-al-hueso/355228" target="_blank" rel="noopener"><cite>¡Al Hueso!</cite>, libro</a></dd>
+          <dt>2025</dt><dd><a href="https://catapulta.net/ar/libros/detalle/2176" target="_blank" rel="noopener"><cite>Milanesas</cite>, libro</a></dd>
         </dl>
       </div>
     </article>
