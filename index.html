@@ -372,42 +372,60 @@
     white-space: nowrap;
   }
 
-  /* ---------- Screen 4: the team — one person for now ---------- */
+  /* ---------- Screen 4: Christian Petersen, laid out as a profile ---------- */
 
-  /* On the showcase's grid: the portrait fills the nav's first column from
-     the copy line, and the text starts on the second column, under the
-     second nav term, running across columns two and three. */
+  /* The portrait bleeds off three edges over the left half; the text sits on
+     the nav's third and fourth columns. The screen grows if a short window
+     cannot hold the text, rather than cutting it. */
   #team {
     position: relative;
+    height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  .portrait {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    /* Stops short of the half so the text column, which holds the grid line,
+       has air beside a picture this heavy. */
+    width: calc(50% - 2.5rem);
+    height: 100%;
     overflow: hidden;
   }
 
-  .person {
-    --col: calc((100% - 3rem) / 4);
-    position: absolute;
-    top: var(--copy-top);
-    left: var(--gutter);
-    right: var(--gutter);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 1rem;
-    align-items: start;
-    margin: 0;
-  }
-
-  .person img {
-    grid-column: 1;
+  .portrait img {
     display: block;
     width: 100%;
-    /* A short window caps the portrait by height so it stays on screen. */
-    max-height: calc(100dvh - var(--copy-top) - 2rem);
-    height: auto;
-    aspect-ratio: 602 / 811;
+    height: 100%;
     object-fit: cover;
+    object-position: 60% 30%;
   }
 
-  .person .bio {
-    grid-column: 2 / span 2;
+  /* His own words, set as a poster over the lower half of the picture. Sized
+     by whichever side of the window is tighter, so the block keeps its share
+     of the photograph and stays under his face. 104.2/79 at 1440x810. */
+  .portrait blockquote {
+    position: absolute;
+    left: 1.775rem;
+    bottom: 2rem;
+    margin: 0;
+    color: #ffffff;
+    font-size: min(7.236vw, 12.86vh);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 0.758;
+    white-space: nowrap;
+  }
+
+  .portrait blockquote p { margin: 0; }
+
+  .bio {
+    /* The third nav column starts half a gap past the middle. */
+    margin-left: calc(50% + 0.5rem);
+    padding: 1.7rem var(--gutter) 1.7rem 0;
     font-size: var(--copy-size);
     line-height: 1.5;
   }
@@ -417,27 +435,41 @@
     font-size: var(--nav-size);
     font-weight: 700;
     letter-spacing: -0.01em;
-    line-height: 1.1;
+    line-height: 1;
   }
 
-  .bio .role {
-    margin: 0;
+  .bio .role { margin: 0.4rem 0 0; }
+
+  /* One more golden step up from the nav: copy, name, opening line. */
+  .bio .opening {
+    max-width: 14em;
+    margin: 2.1rem 0 0;
+    font-size: calc(var(--nav-size) * 1.618);
     font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
   }
 
-  .bio ul {
-    margin: 1.5em 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .bio li {
+  .bio .story {
+    max-width: 52ch;
+    margin: 1.7rem 0 0;
     text-wrap: pretty;
   }
 
-  .bio li + li {
-    margin-top: 1.5em;
+  .bio dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.35rem 1.5rem;
+    margin: 1.7rem 0 0;
   }
+
+  .bio dt {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bio dd { margin: 0; }
 
   /* ---------- Mobile ---------- */
 
@@ -529,39 +561,36 @@
 
     .block ul.defs li + li { margin-top: 0.55rem; }
 
-    /* Phones: two columns. The portrait takes the first, the name sits
-       beside it, and the list runs the full width underneath. The text is
-       longer than a phone screen allows, so this one screen grows to fit
-       and scrolls on past its edge. */
-    #team {
-      height: auto;
-      min-height: 100dvh;
-      padding-bottom: 3rem;
-    }
-
-    .person {
+    /* Phones: the portrait opens the screen edge to edge, the text follows. */
+    .portrait {
       position: relative;
-      top: auto;
-      left: auto;
-      right: auto;
-      padding: var(--copy-top) var(--gutter) 0;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      height: 52svh;
     }
 
-    .person img { max-height: none; }
+    .portrait img { object-position: 60% 22%; }
 
-    .person .bio { display: contents; }
-
-    .bio header {
-      grid-column: 2;
-      grid-row: 1;
+    .portrait blockquote {
+      left: var(--gutter);
+      bottom: 1.4rem;
+      /* Shrinks faster than the picture does: on a short screen the crop
+         brings his face down, and the first line has to stay below it. */
+      font-size: min(15.3vw, 10.9svh - 2rem);
     }
 
-    .bio ul {
-      grid-column: 1 / -1;
-      margin-top: 1.5rem;
-      /* A second resting point at the end of the list, so the page's snap
-         can reach the part of this screen that runs past the window. */
+    .bio {
+      margin-left: 0;
+      padding: 1.4rem var(--gutter) 3rem;
+    }
+
+    .bio .opening {
+      margin-top: 2.6rem;
+      font-size: 2.1rem;
+    }
+
+    /* A second resting point at the end of the text, so the page's snap can
+       reach the part of this screen that runs past the window. */
+    .bio dl {
       scroll-snap-align: end;
       scroll-margin-bottom: 3rem;
     }
@@ -694,21 +723,25 @@
 
   <section class="screen" id="team" aria-labelledby="team-name">
     <article class="person">
-      <img src="assets/img/christian.jpg" width="602" height="811" alt="Christian Petersen en el campo, con una gallina en brazos." loading="lazy">
+      <figure class="portrait">
+        <img src="assets/img/christian.jpg" width="1700" height="2380" alt="Christian Petersen en el campo, con una gallina en brazos." loading="lazy">
+        <blockquote cite="https://caras.perfil.com/noticias/actualidad/christian-petersen-y-su-novia-sofia.phtml">
+          <p>“La cocina<br>nos une,<br>nutre y<br>nos cuida”</p>
+        </blockquote>
+      </figure>
       <div class="bio">
-        <header>
-          <h2 id="team-name">Christian Petersen</h2>
-          <p class="role">Chef, conductor y empresario</p>
-        </header>
-        <ul>
-          <li>Cocina profesionalmente desde 1986.</li>
-          <li>Se formó en Le Cordon Bleu (París), se especializó en Ritz Escoffier y siguió en The Culinary Institute of America.</li>
-          <li>En 1994 ganó el primer premio del concurso de cocina de Miguel Brascó, con Gato Dumas como jurado.</li>
-          <li>Tiene más de 25 años en televisión gastronómica: Los Petersen Gourmet, Maestros del Asado, Parrilla para todos los días y recorridos por la Argentina, Chile y México.</li>
-          <li>Fue jurado de El gran premio de la cocina (El Trece) desde 2018.</li>
-          <li>Participó de varios programas culinarios que ganaron varios premios Martín Fierro.</li>
-          <li>Es autor de Carne y Fuego (2020), ¡Al Hueso! (2022) y Milanesas (2025).</li>
-        </ul>
+        <h2 id="team-name">Christian Petersen</h2>
+        <p class="role">Chef, conductor y empresario</p>
+        <p class="opening">Cuarenta años cocinando</p>
+        <p class="story">Empezó en 1986, en las cocinas del colegio Marín y del Club Náutico San Isidro. Después se formó en París, en Le Cordon Bleu y el Ritz Escoffier, y en The Culinary Institute of America. Desde 1999 cocina también en televisión, con programas que ganaron varios premios Martín Fierro.</p>
+        <dl>
+          <dt>1994</dt><dd>Primer premio en el concurso de Miguel Brascó, con Gato Dumas como jurado</dd>
+          <dt>1999</dt><dd><cite>Los Petersen Gourmet</cite>, en televisión</dd>
+          <dt>2018</dt><dd>Jurado de <cite>El gran premio de la cocina</cite></dd>
+          <dt>2020</dt><dd><cite>Carne y Fuego</cite>, libro</dd>
+          <dt>2022</dt><dd><cite>¡Al Hueso!</cite>, libro</dd>
+          <dt>2025</dt><dd><cite>Milanesas</cite>, libro</dd>
+        </dl>
       </div>
     </article>
   </section>
