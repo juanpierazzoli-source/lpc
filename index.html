@@ -501,6 +501,41 @@
     .bio dd a:hover { transform: scale(1.07); }
   }
 
+  /* ---------- Screen 5: the companies we work with, on an endless line ----------
+
+     One strip repeated four times. The strip carries its own trailing gap, so
+     sliding the belt by exactly one strip lands on an identical picture and
+     the loop has no visible end. The window's edges do the cutting. */
+  #brands {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .belt {
+    display: flex;
+    flex: none;
+    animation: belt 50s linear infinite;
+  }
+
+  .belt img {
+    display: block;
+    flex: none;
+    width: auto;
+    height: clamp(4rem, 6.2vw, 7.5rem);
+  }
+
+  @keyframes belt {
+    to { transform: translateX(-25%); }
+  }
+
+  /* No travel: the strip stands still and can be scrolled by hand. */
+  @media (prefers-reduced-motion: reduce) {
+    #brands { overflow-x: auto; }
+    .belt { animation: none; }
+    .belt img + img { display: none; }
+  }
+
   /* ---------- Mobile ---------- */
 
   @media (max-width: 768px) {
@@ -774,6 +809,15 @@
         </dl>
       </div>
     </article>
+  </section>
+
+  <section class="screen" id="brands" aria-label="Marcas con las que trabajamos">
+    <div class="belt">
+      <img src="assets/brands.svg" width="2187" height="120" alt="Universidad de San Andrés, BBVA, Rutini, Lacoste, Galicia, Tres Cruces, Racket Club, Brangus Argentina y Peroni Italia.">
+      <img src="assets/brands.svg" width="2187" height="120" alt="">
+      <img src="assets/brands.svg" width="2187" height="120" alt="">
+      <img src="assets/brands.svg" width="2187" height="120" alt="">
+    </div>
   </section>
 
 <script>
