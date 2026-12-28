@@ -373,7 +373,52 @@
     white-space: nowrap;
   }
 
-  /* ---------- Screen 4: Christian Petersen, laid out as a profile ---------- */
+  /* ---------- Screen 4: the two services companies ask for ----------
+
+     Same .bar, .nav, .stage, .shot and .copy as the screens above. Each block
+     is one line and a short table of facts: label on the left, detail beside
+     it, so it is scanned rather than read. */
+
+  #services {
+    position: relative;
+    overflow: hidden;
+    color: var(--ink);
+    background: var(--bg);
+    transition: color 300ms ease;
+  }
+
+  /* The canteen photos are dark behind the copy, on every screen. */
+  #services.on-dark {
+    color: #ffffff;
+  }
+
+  .shot[data-key="comedores"] { --pos: 60% 60%; }
+  .shot[data-key="catering"] { --pos: center 70%; }
+
+  .block .facts {
+    margin-top: 1.1rem;
+  }
+
+  .block .facts > div {
+    display: grid;
+    grid-template-columns: 7.2em minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  .block .facts > div + div {
+    margin-top: 0.45rem;
+  }
+
+  .block .facts dt {
+    font-weight: 700;
+  }
+
+  .block .facts dd {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* ---------- Screen 5: Christian Petersen, laid out as a profile ---------- */
 
   /* The portrait bleeds off three edges over the left half; the text sits on
      the nav's third and fourth columns. The screen grows if a short window
@@ -501,7 +546,7 @@
     .bio dd a:hover { transform: scale(1.07); }
   }
 
-  /* ---------- Screen 5: the companies we work with, on an endless line ----------
+  /* ---------- Screen 6: the companies we work with, on an endless line ----------
 
      One strip repeated four times. The strip carries its own trailing gap, so
      sliding the belt by exactly one strip lands on an identical picture and
@@ -786,6 +831,42 @@
     </div>
   </section>
 
+  <section class="screen" id="services" aria-label="Comedores y catering">
+    <header class="bar">
+      <nav class="nav">
+        <button type="button" data-key="comedores">comedores</button>
+        <button type="button" data-key="catering">catering</button>
+      </nav>
+    </header>
+
+    <div class="stage">
+      <div class="shot" data-key="comedores" style="--img: url('assets/img/comedores.jpg'); --img-phone: url('assets/img/comedores-cel.jpg')"></div>
+      <div class="shot" data-key="catering" style="--img: url('assets/img/catering.jpg'); --img-phone: url('assets/img/catering-cel.jpg')"></div>
+
+      <div class="copy">
+        <div class="block" data-key="comedores">
+          <h2 class="sr-only">Comedores</h2>
+          <p class="lead">Cocinamos todos los días, donde la gente trabaja y&nbsp;estudia.</p>
+          <dl class="facts">
+            <div><dt>Menú</dt><dd>principal, tarta, pasta, ensaladas y postre</dd></div>
+            <div><dt>Equipo</dt><dd>cocina y servicio propios, en el lugar</dd></div>
+            <div><dt>Comunicación</dt><dd>menú del día en pantallas, redes y cartelería</dd></div>
+          </dl>
+        </div>
+
+        <div class="block" data-key="catering">
+          <h2 class="sr-only">Catering</h2>
+          <p class="lead">Del cóctel de pie a la mesa larga.</p>
+          <dl class="facts">
+            <div><dt>Formatos</dt><dd>cóctel, mesa deli, buffet, cena servida</dd></div>
+            <div><dt>Experiencias</dt><dd>degustación de carnes, cata de vinos, aceites y&nbsp;panes</dd></div>
+            <div><dt>Incluye</dt><dd>cocina, camareros, barra, cristalería y vajilla</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="screen" id="team" aria-labelledby="team-name">
     <article class="person">
       <figure class="portrait">
@@ -900,6 +981,25 @@
   });
 
   selectAbout('somos');
+
+  // Screen 4, same mechanic again: comedores / catering.
+  var services = document.getElementById('services');
+  var servicesButtons = Array.prototype.slice.call(services.querySelectorAll('.nav button'));
+  var servicesParts = Array.prototype.slice.call(services.querySelectorAll('[data-key]'));
+
+  function selectService(key) {
+    servicesParts.forEach(function (n) { n.classList.toggle('is-active', n.dataset.key === key); });
+    services.classList.toggle('on-dark', key === 'comedores');
+  }
+
+  servicesButtons.forEach(function (b) {
+    var pick = function () { selectService(b.dataset.key); };
+    b.addEventListener('mouseenter', pick);
+    b.addEventListener('focus', pick);
+    b.addEventListener('click', pick);
+  });
+
+  selectService('comedores');
 
   // ---------- Section-to-section travel ----------
   //
