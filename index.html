@@ -89,6 +89,8 @@
     height: 100dvh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    /* The colour of this screen's type, for the marks at the edge. */
+    --tone: var(--ink);
   }
 
   /* ---------- Screen 1: logo, click to reveal the company statement ---------- */
@@ -141,6 +143,7 @@
 
   /* "pan" is a bright photo, so nav and copy flip to white over it. */
   #showcase.on-light {
+    --tone: #ffffff;
     color: #ffffff;
   }
 
@@ -290,6 +293,7 @@
      portrait photo instead, whose copy sits on a light sky, and keep the ink. */
   @media not ((max-width: 768px) and (max-aspect-ratio: 7/10)) {
     #about.on-dark {
+      --tone: #ffffff;
       color: #ffffff;
     }
   }
@@ -394,6 +398,7 @@
   /* Some photos are dark behind the copy, on every screen. */
   #services.on-dark,
   #places.on-dark {
+    --tone: #ffffff;
     color: #ffffff;
   }
 
@@ -635,6 +640,7 @@
     justify-content: space-between;
     padding: 1.7rem var(--gutter) 2.4rem;
     overflow: hidden;
+    --tone: #ffffff;
     color: #ffffff;
     background: var(--ink);
   }
@@ -725,43 +731,56 @@
 
   .next svg { display: block; margin: auto; }
 
-  /* One mark per screen, at the right edge. White with an ink ring, so it
-     reads over any photograph; the current one is larger, ink with a wide
-     white ring. */
+  /* One mark per screen, at the right edge, in the nav's own grammar: the type's
+     colour, the current one full, the rest at --dim. The radius is the nav size
+     four steps down the golden scale (24.6px -> 3.6px), and the marks sit one
+     nav size apart. */
   .marks {
+    --mark: calc(var(--nav-size) / 1.618 / 1.618 / 1.618 / 1.618);
     position: fixed;
     top: 50%;
-    right: max(0.35rem, calc(var(--gutter) / 2 - 0.9rem));
+    right: calc((var(--gutter) - var(--nav-size)) / 2);
     z-index: 5;
     transform: translateY(-50%);
+    color: var(--ink);
+    transition: color 300ms ease;
   }
 
   .marks a {
     position: relative;
     display: grid;
     place-items: center;
-    width: 1.8rem;
-    height: 1.8rem;
-    color: var(--ink);
+    width: var(--nav-size);
+    height: var(--nav-size);
+    color: inherit;
     font-size: var(--copy-size);
     text-decoration: none;
   }
 
   .marks a::before {
     content: "";
-    width: 7px;
-    height: 7px;
+    width: calc(2 * var(--mark));
+    height: calc(2 * var(--mark));
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.75);
-    box-shadow: 0 0 0 1px rgba(18, 18, 18, 0.45);
-    transition: background 300ms ease, box-shadow 300ms ease;
+    background: currentColor;
+    opacity: var(--dim);
+    transition: opacity 300ms ease;
   }
 
-  .marks a[aria-current]::before {
-    width: 9px;
-    height: 9px;
-    background: var(--ink);
-    box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 3.5px rgba(18, 18, 18, 0.45);
+  .marks a[aria-current]::before { opacity: 1; }
+
+  /* The marks take the tone of the type, except where a photo's right edge is
+     lit differently from the side the copy is on. Measured photo by photo. */
+  @media not ((max-width: 768px) and (max-aspect-ratio: 7/10)) {
+    .shot:is([data-key="milanesas"], [data-key="carne"], [data-key="campo"],
+      [data-key="catering"], [data-key="pickup"]) { --tone: #ffffff; }
+    .shot:is([data-key="pan"], [data-key="trabajamos"],
+      [data-key="comedores"]) { --tone: var(--ink); }
+  }
+
+  @media (max-width: 768px) and (max-aspect-ratio: 7/10) {
+    .shot:is([data-key="carne"], [data-key="catering"],
+      [data-key="valiente"]) { --tone: #ffffff; }
   }
 
   .marks a:focus-visible,
@@ -773,8 +792,8 @@
   .marks span {
     position: absolute;
     right: 100%;
-    padding: 0.15rem 0.5rem;
-    background: #ffffff;
+    padding-right: 0.4rem;
+    font-weight: 700;
     line-height: 1.4;
     white-space: nowrap;
     opacity: 0;
@@ -817,15 +836,6 @@
     .mail { font-size: 9.6vw; line-height: 1.05; }
     .mail span { display: block; }
 
-    /* A thumb scrolls anywhere; the marks only show the place, small. */
-    .marks { right: 0; }
-    .marks a { width: 1.5rem; height: 1.5rem; }
-    .marks a::before { width: 5px; height: 5px; }
-    .marks a[aria-current]::before {
-      width: 6px;
-      height: 6px;
-      box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(18, 18, 18, 0.45);
-    }
 
     .nav {
       grid-template-columns: repeat(2, 1fr);
@@ -1392,7 +1402,20 @@
       if (n === i) m.setAttribute('aria-current', 'true');
       else m.removeAttribute('aria-current');
     });
+    tint();
   }
+
+  // The marks follow the photo they are over, or the screen if it has none.
+  function tint() {
+    var under = screens[current].querySelector('.shot.is-active') || screens[current];
+    marks[0].parentNode.style.color = getComputedStyle(under).getPropertyValue('--tone');
+  }
+
+  // A word in a nav swaps the photo.
+  screens.forEach(function (s) {
+    new MutationObserver(tint).observe(s, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  });
+  window.addEventListener('resize', tint);
 
   function goTo(i) {
     i = Math.min(Math.max(i, 0), screens.length - 1);
