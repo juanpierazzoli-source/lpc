@@ -1012,16 +1012,18 @@
   var shots = Array.prototype.slice.call(document.querySelectorAll('#showcase .shot'));
   var texts = Array.prototype.slice.call(document.querySelectorAll('#showcase .copy > *'));
 
-  // Intro: cycles on its own — 2.5s on each side.
+  // Intro: cycles on its own — 2.5s on each side. The first turn is quicker, so
+  // people see that it changes before they scroll on.
   var HOLD = 2500;
+  var FIRST_HOLD = 1100;
   var timer;
 
-  function hold() {
+  function hold(wait) {
     clearTimeout(timer);
     timer = setTimeout(function () {
       intro.classList.toggle('revealed');
       hold();
-    }, HOLD);
+    }, wait || HOLD);
   }
 
   // A click swaps right away and restarts the cycle from there.
@@ -1030,16 +1032,29 @@
     hold();
   });
 
-  // The opening logo used to be painted at full strength from the first
-  // frame, while every later appearance fades in over 700ms — so it read as
-  // longer than the rest. Fade the first one in too, and start the clock
-  // with that fade, so every turn of the cycle is identical.
+  // The opening logo fades in like every later appearance (700ms). The clock
+  // starts with that fade, once both images are in, so a slow connection never
+  // spends the quick first turn on an empty screen.
   var logo = intro.querySelector('.logo');
+  var pending = Array.prototype.filter.call(intro.querySelectorAll('img'), function (img) {
+    return !img.complete;
+  });
   logo.style.opacity = '0';
-  requestAnimationFrame(function () {
+
+  function start() {
     requestAnimationFrame(function () {
-      logo.style.opacity = '';
-      hold();
+      requestAnimationFrame(function () {
+        logo.style.opacity = '';
+        hold(FIRST_HOLD);
+      });
+    });
+  }
+
+  if (!pending.length) start();
+  var left = pending.length;
+  pending.forEach(function (img) {
+    ['load', 'error'].forEach(function (type) {
+      img.addEventListener(type, function () { if (--left === 0) start(); });
     });
   });
 
