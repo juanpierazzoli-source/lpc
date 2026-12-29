@@ -911,38 +911,87 @@
 
     .block ul.defs li + li { margin-top: 0.55rem; }
 
-    /* Phones: the portrait opens the screen edge to edge, the text follows. */
-    .portrait {
-      position: relative;
-      width: 100%;
-      height: 52svh;
+    /* One screen, never two: the text takes the height it needs and the
+       photograph fills whatever is left above it, so it is the picture that
+       gives way on a short phone. Every gap in the column is the same. */
+    #team {
+      display: flex;
+      flex-direction: column;
     }
 
-    .portrait img { object-position: 60% 22%; }
+    .person {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .portrait {
+      position: relative;
+      flex: 1 1 0;
+      width: 100%;
+      height: auto;
+      min-height: 7rem;
+      max-height: 52dvh;
+      container-type: size;
+    }
+
+    .portrait img {
+      position: absolute;
+      inset: 0;
+      object-position: 60% 14%;
+    }
 
     .portrait blockquote {
       left: var(--gutter);
-      bottom: 1.4rem;
-      /* Shrinks faster than the picture does: on a short screen the crop
-         brings his face down, and the first line has to stay below it. */
-      font-size: min(15.3vw, 10.9svh - 2rem);
+      bottom: 1rem;
+      z-index: 1;
+      font-size: min(13.2vw, 3.9rem);
+    }
+
+    /* A low picture holds his face and little else, so the quote stands beside
+       it, small, on a side darkened enough for white type. */
+    @container (max-height: 339px) {
+      .portrait blockquote { font-size: min(8.4vw, 17cqh); }
+
+      .portrait::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, rgba(18, 18, 18, 0.62) 30%, rgba(18, 18, 18, 0) 72%);
+      }
     }
 
     .bio {
-      margin-left: 0;
-      padding: 1.4rem var(--gutter) 3rem;
+      --step: 1.1rem;
+      margin: 0;
+      padding: var(--step) var(--gutter);
+      line-height: 1.4;
     }
 
+    /* The smallest phones, with the browser's bars out. */
+    @media (max-height: 600px) {
+      .bio {
+        --step: 0.75rem;
+        line-height: 1.3;
+      }
+    }
+
+    .bio .role { margin-top: 0.25rem; }
+
+    /* As large as one line between the gutters allows. */
     .bio .opening {
-      margin-top: 2.6rem;
-      font-size: 2.1rem;
+      max-width: none;
+      margin-top: var(--step);
+      font-size: min(7.1vw, var(--nav-size) * 1.618);
+      line-height: 1;
+      white-space: nowrap;
     }
 
-    /* A second resting point at the end of the text, so the page's snap can
-       reach the part of this screen that runs past the window. */
+    .bio .story { margin-top: 0.6rem; }
+
     .bio dl {
-      scroll-snap-align: end;
-      scroll-margin-bottom: 3rem;
+      gap: 0.15rem 1rem;
+      margin-top: var(--step);
     }
   }
 
