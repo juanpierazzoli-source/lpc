@@ -73,7 +73,9 @@
     .copy > *,
     .copy > .is-active { transition: none; }
     .bio dd a,
-    .facts a { transition: none; }
+    .facts a,
+    .reach a,
+    .copy-mail { transition: none; }
   }
 
   /* dvh, not svh. svh is the height the window has with the browser bars
@@ -621,6 +623,171 @@
     .belt img + img { display: none; }
   }
 
+  /* ---------- Screen 8: contact ----------
+
+     The site opens on white and closes on ink. The address is the picture
+     here: it runs the full width of the grid, and the facts above it sit on
+     the nav's four columns. */
+  #contact {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.7rem var(--gutter) 2.4rem;
+    overflow: hidden;
+    color: #ffffff;
+    background: var(--ink);
+  }
+
+  #contact h2 {
+    margin: 0;
+    font-size: var(--nav-size);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .reach {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem 1rem;
+    margin: 3.25rem 0 0;
+    font-size: var(--copy-size);
+    line-height: 1.5;
+  }
+
+  .reach dt { font-weight: 700; }
+  .reach dd { margin: 0; }
+
+  .reach a,
+  .copy-mail {
+    display: inline-block;
+    padding: 0.1rem 0;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transform-origin: left center;
+    transition: transform 300ms ease;
+  }
+
+  .copy-mail {
+    appearance: none;
+    margin: 0 0 0.6rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--copy-size);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  /* 32 characters of Helvetica Bold across the 87.2vw between the gutters. */
+  .mail {
+    display: block;
+    color: inherit;
+    font-size: 5.35vw;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  #contact a:focus-visible,
+  .copy-mail:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .reach a:hover,
+    .copy-mail:hover { transform: scale(1.07); }
+  }
+
+  /* ---------- Finding the way: the arrow on the opening, the marks ---------- */
+
+  #intro { position: relative; }
+
+  .next {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 50%;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 0 0 -1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .next svg { display: block; margin: auto; }
+
+  /* One mark per screen, at the right edge. White with an ink ring, so it
+     reads over any photograph; the current one is larger, ink with a wide
+     white ring. */
+  .marks {
+    position: fixed;
+    top: 50%;
+    right: max(0.35rem, calc(var(--gutter) / 2 - 0.9rem));
+    z-index: 5;
+    transform: translateY(-50%);
+  }
+
+  .marks a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    color: var(--ink);
+    font-size: var(--copy-size);
+    text-decoration: none;
+  }
+
+  .marks a::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 0 1px rgba(18, 18, 18, 0.45);
+    transition: background 300ms ease, box-shadow 300ms ease;
+  }
+
+  .marks a[aria-current]::before {
+    width: 9px;
+    height: 9px;
+    background: var(--ink);
+    box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 3.5px rgba(18, 18, 18, 0.45);
+  }
+
+  .marks a:focus-visible,
+  .next:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  .marks span {
+    position: absolute;
+    right: 100%;
+    padding: 0.15rem 0.5rem;
+    background: #ffffff;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  .marks a:focus-visible span { opacity: 1; }
+
+  @media (hover: hover) {
+    .marks a:hover span { opacity: 1; }
+  }
+
   /* ---------- Mobile ---------- */
 
   @media (max-width: 768px) {
@@ -636,6 +803,29 @@
     .statement { width: min(84vw, 460px); }
 
     .bar { padding: 1.4rem var(--gutter) 0; }
+
+    #contact { padding: 1.4rem var(--gutter) 2rem; }
+
+    .reach {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 2rem;
+    }
+
+    .reach .wide { grid-column: 1 / -1; }
+
+    /* Broken at the @ and before the ending, so it can be read at a glance. */
+    .mail { font-size: 9.6vw; line-height: 1.05; }
+    .mail span { display: block; }
+
+    /* A thumb scrolls anywhere; the marks only show the place, small. */
+    .marks { right: 0; }
+    .marks a { width: 1.5rem; height: 1.5rem; }
+    .marks a::before { width: 5px; height: 5px; }
+    .marks a[aria-current]::before {
+      width: 6px;
+      height: 6px;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(18, 18, 18, 0.45);
+    }
 
     .nav {
       grid-template-columns: repeat(2, 1fr);
@@ -777,6 +967,9 @@
       <img class="logo" src="assets/logo.svg" alt="Los Petersen Cocineros &amp; Cía.">
       <img class="statement" src="assets/intro-text.svg" alt="Los Petersen Cocineros &amp; Cía. Empresa familiar con más de 55 años de trayectoria. Respeto por el producto, tradición y fiel equipo humano.">
     </div>
+    <button class="next" type="button" aria-label="Ir a la siguiente sección">
+      <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg>
+    </button>
   </section>
 
   <section class="screen" id="showcase">
@@ -1004,6 +1197,38 @@
     </div>
   </section>
 
+  <section class="screen" id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">contacto</h2>
+      <dl class="reach">
+        <div class="wide"><dt>Pedí tu presupuesto</dt><dd>Comedores, catering y&nbsp;eventos.</dd></div>
+        <div><dt>Restaurantes</dt><dd>
+          <a href="#places" data-go="hermanos">Hermanos</a><br>
+          <a href="#places" data-go="valiente">La Valiente</a><br>
+          <a href="#places" data-go="pickup">Pick Up</a><br>
+          <a href="#places" data-go="racket">Racket</a>
+        </dd></div>
+        <div><dt>Milanesas</dt><dd><a href="https://pmilas.com.ar/" target="_blank" rel="noopener">P_Milas</a></dd></div>
+        <div class="wide"><dt>Instagram</dt><dd><a href="https://www.instagram.com/lospetersencocineros/" target="_blank" rel="noopener">@lospetersencocineros</a></dd></div>
+      </dl>
+    </div>
+    <div>
+      <button class="copy-mail" type="button" aria-live="polite">copiar mail</button>
+      <a class="mail" href="mailto:eventos@petersencocineros.com.ar"><span>eventos@</span><span>petersencocineros</span><span>.com.ar</span></a>
+    </div>
+  </section>
+
+  <nav class="marks" aria-label="Secciones">
+    <a href="#intro"><span>inicio</span></a>
+    <a href="#showcase"><span>producto</span></a>
+    <a href="#about"><span>nosotros</span></a>
+    <a href="#services"><span>servicios</span></a>
+    <a href="#places"><span>restaurantes</span></a>
+    <a href="#team"><span>Christian</span></a>
+    <a href="#brands"><span>marcas</span></a>
+    <a href="#contact"><span>contacto</span></a>
+  </nav>
+
 <script>
 (function () {
   var intro = document.getElementById('intro');
@@ -1123,89 +1348,184 @@
   swapper('services', 'comedores', ['comedores']);
   swapper('places', 'hermanos', ['hermanos', 'racket']);
 
+  // Contact: not everyone has a mail program set up, so the address can also
+  // be copied.
+  var mail = document.querySelector('.mail').textContent;
+  var copyMail = document.querySelector('.copy-mail');
+  if (navigator.clipboard) {
+    copyMail.addEventListener('click', function () {
+      navigator.clipboard.writeText(mail).then(function () {
+        copyMail.textContent = 'copiado';
+        setTimeout(function () { copyMail.textContent = 'copiar mail'; }, 2000);
+      });
+    });
+  } else {
+    copyMail.hidden = true;
+  }
+
   // ---------- Section-to-section travel ----------
   //
-  // CSS scroll-snap decides WHERE a scroll lands but not HOW LONG it takes;
-  // the browser's animation is a few hundred milliseconds and reads as a
-  // jump. On a mouse or trackpad the wheel is taken over here and the travel
-  // is animated by hand over GLIDE_MS with an ease that starts and ends slow.
-  // Touch is left alone: native snap plus momentum already feels right, and
-  // hijacking it would fight the finger.
+  // CSS scroll-snap decides WHERE a scroll lands but not HOW LONG it takes.
+  // On a mouse or trackpad the wheel is taken over here and the travel is
+  // animated by hand: it leaves at once and settles softly. Touch is left
+  // alone: native snap plus momentum already feels right, and hijacking it
+  // would fight the finger.
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var root = document.documentElement;
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.marks a'));
+  var glide = fine.matches && !still.matches;
+  var current = 0;
+  var target = null;     // where the travel under way will land, if any
 
-  if (fine.matches && !still.matches) {
-    var GLIDE_MS = 1000;   // raise for a slower drift, lower for a snappier one
-    var QUIET_MS = 120;    // a gap this long means a new gesture, not inertia
-    var root = document.documentElement;
-    var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
-    var gliding = false;
-    var lastWheel = 0;
+  function nearest() {
+    var y = window.scrollY + window.innerHeight / 2;
+    var i = 0;
+    screens.forEach(function (s, n) { if (s.offsetTop <= y) i = n; });
+    return i;
+  }
+
+  function mark(i) {
+    current = i;
+    marks.forEach(function (m, n) {
+      if (n === i) m.setAttribute('aria-current', 'true');
+      else m.removeAttribute('aria-current');
+    });
+  }
+
+  function goTo(i) {
+    i = Math.min(Math.max(i, 0), screens.length - 1);
+    if (glide) glideTo(i);
+    else screens[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+  }
+
+  var GLIDE_MS = 700;    // raise for a slower drift, lower for a snappier one
+  var run = 0;
+  var began = 0;
+  var heading = 1;       // 1 down, -1 up
+
+  function glideTo(i) {
+    var from = window.scrollY;
+    var dist = screens[i].offsetTop - from;
+    var id = ++run;      // a newer travel replaces the one under way
+    if (Math.abs(dist) < 2) { target = null; mark(i); return; }
+
+    target = i;
+    heading = dist > 0 ? 1 : -1;
+    mark(i);
+    began = performance.now();
+
+    requestAnimationFrame(function step(now) {
+      if (id !== run) return;
+      var p = Math.min(1, Math.max(0, now - began) / GLIDE_MS);
+      window.scrollTo(0, from + dist * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+      else target = null;
+    });
+  }
+
+  window.addEventListener('scroll', function () {
+    if (target === null) mark(nearest());
+  }, { passive: true });
+  mark(nearest());
+
+  // The marks, the arrow and the restaurants named in the contact screen.
+  document.querySelectorAll('.marks a, a[data-go]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (a.dataset.go) document.querySelector('#places .nav [data-key="' + a.dataset.go + '"]').click();
+      goTo(screens.indexOf(document.querySelector(a.getAttribute('href'))));
+    });
+  });
+
+  intro.querySelector('.next').addEventListener('click', function (e) {
+    e.stopPropagation();   // the rest of the opening swaps logo and text
+    goTo(1);
+  });
+
+  if (glide) {
+    var QUIET_MS = 120;    // a gap this long can be a new gesture...
+    var STILL_MS = 350;    // ...and one this long always is
+    var lastWheel = -Infinity;
+    var lastSize = 0;
+    var sizes = [];        // the last wheel sizes, to tell a push from inertia
 
     root.classList.add('glide');
 
-    // Where a gesture is allowed to come to rest. Every section starts one,
-    // and a section taller than the window would add a second stop at its far
-    // end so nothing is skipped. Recomputed per gesture, since a section's
-    // height can change with the viewport.
-    function stops() {
-      var vh = window.innerHeight;
-      var max = Math.max(0, root.scrollHeight - vh);
-      var list = [];
-
-      screens.forEach(function (s) {
-        var top = s.offsetTop;
-        list.push(top);
-        if (s.offsetHeight > vh + 2) list.push(top + s.offsetHeight - vh);
-      });
-      list.push(max);
-
-      list = list
-        .map(function (v) { return Math.min(Math.max(v, 0), max); })
-        .sort(function (a, b) { return a - b; });
-
-      return list.filter(function (v, i) { return i === 0 || v - list[i - 1] > 2; });
-    }
-
-    function glideTo(target) {
-      var from = window.scrollY;
-      var dist = target - from;
-      if (Math.abs(dist) < 2) return;
-
-      gliding = true;
-      var start = performance.now();
-
-      requestAnimationFrame(function step(now) {
-        var p = Math.min(1, (now - start) / GLIDE_MS);
-        // easeInOutCubic: slow away, slow in, no abrupt edge at either end.
-        var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        window.scrollTo(0, from + dist * e);
-        if (p < 1) requestAnimationFrame(step);
-        else gliding = false;
-      });
+    // Trackpad inertia keeps firing after the finger lifts, always fading. So
+    // a gesture is new when it comes after a pause without having faded, when
+    // it grows again, or when it repeats one large size, which only a wheel's
+    // notches do. A busy page can open a gap inside the inertia, so a short
+    // pause alone proves nothing.
+    function isNewPush(size, quiet) {
+      var faded = size < lastSize;
+      lastSize = size;
+      if (quiet > STILL_MS || (quiet > QUIET_MS && !faded)) { sizes = [size]; return true; }
+      sizes.push(size);
+      if (sizes.length > 6) sizes.shift();
+      if (sizes.length < 6) return false;
+      var before = (sizes[0] + sizes[1] + sizes[2]) / 3;
+      var after = (sizes[3] + sizes[4] + sizes[5]) / 3;
+      var notches = size >= 80 && sizes.every(function (v) { return v === size; });
+      return notches || after > before * 1.4 + 6;
     }
 
     window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey) return;   // pinch-zoom, not a scroll
-
-      var now = performance.now();
-      var quiet = now - lastWheel;
-      lastWheel = now;
-
+      if (e.ctrlKey) return;                                    // pinch-zoom
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;      // sideways
       e.preventDefault();
 
-      // Trackpad inertia keeps firing after the finger lifts. Only a gesture
-      // that begins after a real pause counts, so one flick moves one stop.
-      if (gliding || quiet < QUIET_MS || !e.deltaY) return;
+      var now = performance.now();
+      var quiet = e.timeStamp - lastWheel;
+      var size = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 40 : 1);
+      if (!size) return;
+      lastWheel = e.timeStamp;
 
-      var here = window.scrollY;
-      var list = stops();
-      var next = e.deltaY > 0
-        ? list.find(function (v) { return v > here + 2; })
-        : list.filter(function (v) { return v < here - 2; }).pop();
+      var push = isNewPush(size, quiet);
+      var way = e.deltaY > 0 ? 1 : -1;
+      var base = target === null ? nearest() : target;
+      var turning = target !== null && size > 8 && way !== heading;
 
-      if (next !== undefined) glideTo(next);
+      // Mid-travel, a turn back is obeyed at once; a second push forward waits
+      // until the screen is mostly in, so one flick never skips a section.
+      if (!turning && (!push || (target !== null && now - began < GLIDE_MS * 0.55))) return;
+
+      sizes = [];
+      if (base + way >= 0 && base + way < screens.length) glideTo(base + way);
     }, { passive: false });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var base = target === null ? nearest() : target;
+      var onControl = e.target.closest && e.target.closest('a, button');
+      var to = null;
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') to = base + 1;
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') to = base - 1;
+      else if (e.key === ' ' && !onControl) to = base + (e.shiftKey ? -1 : 1);
+      else if (e.key === 'Home') to = 0;
+      else if (e.key === 'End') to = screens.length - 1;
+      if (to === null) return;
+
+      e.preventDefault();
+      if (!e.repeat || target === null) goTo(to);
+    });
+
+    // Without native snap, a resize or a Tab into another screen would leave
+    // the page resting between two of them.
+    window.addEventListener('resize', function () {
+      run++;
+      target = null;
+      window.scrollTo(0, screens[current].offsetTop);
+    });
+
+    document.addEventListener('focusin', function (e) {
+      var i = screens.indexOf(e.target.closest('.screen'));
+      if (i !== -1 && i !== (target === null ? nearest() : target)) glideTo(i);
+      else if (i !== -1 && target === null && Math.abs(screens[i].offsetTop - window.scrollY) > 2) glideTo(i);
+    });
   }
 })();
 </script>
