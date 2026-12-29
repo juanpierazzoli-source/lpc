@@ -72,7 +72,8 @@
     html { scroll-behavior: auto; }
     .copy > *,
     .copy > .is-active { transition: none; }
-    .bio dd a { transition: none; }
+    .bio dd a,
+    .facts a { transition: none; }
   }
 
   /* dvh, not svh. svh is the height the window has with the browser bars
@@ -373,13 +374,14 @@
     white-space: nowrap;
   }
 
-  /* ---------- Screen 4: the two services companies ask for ----------
+  /* ---------- Screens 4 and 5: the services companies ask for, and the restaurants ----------
 
      Same .bar, .nav, .stage, .shot and .copy as the screens above. Each block
      is one line and a short table of facts: label on the left, detail beside
      it, so it is scanned rather than read. */
 
-  #services {
+  #services,
+  #places {
     position: relative;
     overflow: hidden;
     color: var(--ink);
@@ -387,13 +389,39 @@
     transition: color 300ms ease;
   }
 
-  /* The canteen photos are dark behind the copy, on every screen. */
-  #services.on-dark {
+  /* Some photos are dark behind the copy, on every screen. */
+  #services.on-dark,
+  #places.on-dark {
     color: #ffffff;
   }
 
   .shot[data-key="comedores"] { --pos: 60% 60%; }
   .shot[data-key="catering"] { --pos: center 70%; }
+
+  /* The restaurants, same table. Held by the top edge: wall, sky and ceiling
+     are what the copy sits on. */
+  #places .shot { --pos: center top; }
+
+  .facts a {
+    display: inline-block;
+    margin: -0.2rem 0;
+    padding: 0.2rem 0;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transform-origin: left center;
+    transition: transform 300ms ease;
+  }
+
+  .facts a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .facts a:hover { transform: scale(1.07); }
+  }
 
   .block .facts {
     margin-top: 1.1rem;
@@ -418,7 +446,7 @@
     text-wrap: pretty;
   }
 
-  /* ---------- Screen 5: Christian Petersen, laid out as a profile ---------- */
+  /* ---------- Screen 6: Christian Petersen, laid out as a profile ---------- */
 
   /* The portrait bleeds off three edges over the left half; the text sits on
      the nav's third and fourth columns. The screen grows if a short window
@@ -546,7 +574,7 @@
     .bio dd a:hover { transform: scale(1.07); }
   }
 
-  /* ---------- Screen 6: the companies we work with, on an endless line ----------
+  /* ---------- Screen 7: the companies we work with, on an endless line ----------
 
      One strip repeated four times. The strip carries its own trailing gap, so
      sliding the belt by exactly one strip lands on an identical picture and
@@ -867,6 +895,67 @@
     </div>
   </section>
 
+  <section class="screen" id="places" aria-label="Restaurantes">
+    <header class="bar">
+      <nav class="nav">
+        <button type="button" data-key="hermanos">hermanos</button>
+        <button type="button" data-key="valiente">la valiente</button>
+        <button type="button" data-key="pickup">pick up</button>
+        <button type="button" data-key="racket">racket</button>
+      </nav>
+    </header>
+
+    <div class="stage">
+      <div class="shot" data-key="hermanos" style="--img: url('assets/img/hermanos.jpg'); --img-phone: url('assets/img/hermanos-cel.jpg')"></div>
+      <div class="shot" data-key="valiente" style="--img: url('assets/img/valiente.jpg'); --img-phone: url('assets/img/valiente-cel.jpg')"></div>
+      <div class="shot" data-key="pickup" style="--img: url('assets/img/pickup.jpg'); --img-phone: url('assets/img/pickup-cel.jpg')"></div>
+      <div class="shot" data-key="racket" style="--img: url('assets/img/racket.jpg'); --img-phone: url('assets/img/racket-cel.jpg')"></div>
+
+      <!-- The restaurants' own sites replace the Instagram links once their
+           domains are live. -->
+      <div class="copy">
+        <div class="block" data-key="hermanos">
+          <h2 class="sr-only">Hermanos</h2>
+          <p class="lead">Fuego a la vista, vegetales y&nbsp;carnes.</p>
+          <p>Todo pasa por la parrilla, con la cocina abierta al&nbsp;salón.</p>
+          <dl class="facts">
+            <div><dt>Dónde</dt><dd>Dardo Rocha 2208, San&nbsp;Isidro</dd></div>
+            <div><dt>Cuándo</dt><dd>martes a domingos de 11 a 17; viernes y sábados, también de 19 a&nbsp;00</dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/p__hermanos/" target="_blank" rel="noopener">@p__hermanos</a></dd></div>
+          </dl>
+        </div>
+        <div class="block" data-key="valiente">
+          <h2 class="sr-only">La Valiente</h2>
+          <p class="lead">Panadería y confitería de masa&nbsp;madre.</p>
+          <p>Harinas orgánicas, fermentación larga y medialunas de&nbsp;manteca.</p>
+          <dl class="facts">
+            <div><dt>Dónde</dt><dd>Lasalle 433, San&nbsp;Isidro</dd></div>
+            <div><dt>Cuándo</dt><dd>lunes a domingos de 8 a&nbsp;19</dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/lavalientepan/" target="_blank" rel="noopener">@lavalientepan</a></dd></div>
+          </dl>
+        </div>
+        <div class="block" data-key="pickup">
+          <h2 class="sr-only">Pick Up</h2>
+          <p class="lead">Todo el día, todos los días.</p>
+          <p>El punto de encuentro del barrio: desayuno, almuerzo y milanesas para&nbsp;llevar.</p>
+          <dl class="facts">
+            <div><dt>Dónde</dt><dd>Segundo Fernández 147, San&nbsp;Isidro</dd></div>
+            <div><dt>Cuándo</dt><dd>lunes a domingos de 8 a&nbsp;20</dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/pickupsanisidro/" target="_blank" rel="noopener">@pickupsanisidro</a></dd></div>
+          </dl>
+        </div>
+        <div class="block" data-key="racket">
+          <h2 class="sr-only">Racket</h2>
+          <p class="lead">Cocina de club.</p>
+          <p>Parrilla y terraza, al lado de las&nbsp;canchas.</p>
+          <dl class="facts">
+            <div><dt>Dónde</dt><dd>Valentín Alsina 1450, Buenos&nbsp;Aires</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="screen" id="team" aria-labelledby="team-name">
     <article class="person">
       <figure class="portrait">
@@ -982,24 +1071,28 @@
 
   selectAbout('somos');
 
-  // Screen 4, same mechanic again: comedores / catering.
-  var services = document.getElementById('services');
-  var servicesButtons = Array.prototype.slice.call(services.querySelectorAll('.nav button'));
-  var servicesParts = Array.prototype.slice.call(services.querySelectorAll('[data-key]'));
+  // Screens 4 and 5, same mechanic again. `dark` lists the terms whose photo
+  // needs white type.
+  function swapper(id, first, dark) {
+    var section = document.getElementById(id);
+    var parts = Array.prototype.slice.call(section.querySelectorAll('[data-key]'));
 
-  function selectService(key) {
-    servicesParts.forEach(function (n) { n.classList.toggle('is-active', n.dataset.key === key); });
-    services.classList.toggle('on-dark', key === 'comedores');
+    function pick(key) {
+      parts.forEach(function (n) { n.classList.toggle('is-active', n.dataset.key === key); });
+      section.classList.toggle('on-dark', dark.indexOf(key) !== -1);
+    }
+
+    Array.prototype.forEach.call(section.querySelectorAll('.nav button'), function (b) {
+      ['mouseenter', 'focus', 'click'].forEach(function (type) {
+        b.addEventListener(type, function () { pick(b.dataset.key); });
+      });
+    });
+
+    pick(first);
   }
 
-  servicesButtons.forEach(function (b) {
-    var pick = function () { selectService(b.dataset.key); };
-    b.addEventListener('mouseenter', pick);
-    b.addEventListener('focus', pick);
-    b.addEventListener('click', pick);
-  });
-
-  selectService('comedores');
+  swapper('services', 'comedores', ['comedores']);
+  swapper('places', 'hermanos', ['racket']);
 
   // ---------- Section-to-section travel ----------
   //
