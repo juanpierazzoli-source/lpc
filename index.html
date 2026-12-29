@@ -402,6 +402,9 @@
      are what the copy sits on. */
   #places .shot { --pos: center top; }
 
+  /* Framed below the steel hood, which is too light behind the nav. */
+  #places .shot[data-key="hermanos"] { --pos: center 80%; }
+
   .facts a {
     display: inline-block;
     margin: -0.2rem 0;
@@ -753,6 +756,8 @@
       --size: cover;
       --pos: center top;
     }
+
+    #places .shot[data-key="hermanos"] { --pos: center top; }
   }
 </style>
 </head>
@@ -1092,7 +1097,7 @@
   }
 
   swapper('services', 'comedores', ['comedores']);
-  swapper('places', 'hermanos', ['racket']);
+  swapper('places', 'hermanos', ['hermanos', 'racket']);
 
   // ---------- Section-to-section travel ----------
   //
