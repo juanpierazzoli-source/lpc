@@ -405,6 +405,15 @@
   /* Framed below the steel hood, which is too light behind the nav. */
   #places .shot[data-key="hermanos"] { --pos: center 80%; }
 
+  /* The awning carries the name: below 1440px the photo stops shrinking and is
+     held to the left, so the name stays clear of the copy. */
+  @media (max-width: 1439px) and (min-aspect-ratio: 7/10) {
+    #places .shot[data-key="valiente"] {
+      --size: auto max(100%, 60rem);
+      --pos: left top;
+    }
+  }
+
   .facts a {
     display: inline-block;
     margin: -0.2rem 0;
