@@ -221,7 +221,7 @@
 
   /* Framing lives here, not inline, so the mobile rules can override it. */
   .shot[data-key="pan"] { --pos: 40% 22%; }
-  .shot[data-key="carne"] { --pos: center 20%; }
+  .shot[data-key="carne"] { --pos: center top; }
   .shot[data-key="campo"] { --pos: center 30%; }
 
   .copy {
@@ -779,10 +779,15 @@
   /* The marks take the tone of the type, except where a photo's right edge is
      lit differently from the side the copy is on. Measured photo by photo. */
   @media not ((max-width: 768px) and (max-aspect-ratio: 7/10)) {
-    .shot:is([data-key="milanesas"], [data-key="carne"], [data-key="campo"],
+    .shot:is([data-key="milanesas"], [data-key="campo"],
       [data-key="catering"], [data-key="pickup"]) { --tone: #ffffff; }
-    .shot:is([data-key="pan"], [data-key="trabajamos"],
+    .shot:is([data-key="pan"], [data-key="carne"], [data-key="trabajamos"],
       [data-key="comedores"]) { --tone: var(--ink); }
+  }
+
+  /* On an upright tablet the steak reaches the edge, under the marks. */
+  @media (max-aspect-ratio: 1/1) {
+    .shot[data-key="carne"] { --tone: #ffffff; }
   }
 
   @media (max-width: 768px) and (max-aspect-ratio: 7/10) {
@@ -892,12 +897,6 @@
     .shot[data-key="pan"] {
       --size: auto max(114%, 60rem);
       --pos: 40% 0%;
-    }
-
-    /* Panned right onto the steak; the plate rim keeps the copy legible. */
-    .shot[data-key="carne"] {
-      --size: auto 130%;
-      --pos: 85% 0%;
     }
 
     /* Narrow column: the term gets its own line and the definition sits
