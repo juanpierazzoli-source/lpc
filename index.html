@@ -330,8 +330,22 @@
     --pos: center;
   }
 
-  /* The one-word forms of screen 3's terms are for phones only. */
+  /* The one-word forms of screen 3's terms, where the full ones would break in
+     two lines: phones and tablets. The full term stays for screen readers. */
   .term-short { display: none; }
+
+  @media (max-width: 1099px) {
+    #about .term-long {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    #about .term-short { display: inline; }
+  }
 
   /* The term is the nav button, which is not a heading element. Each block
      repeats it for the document outline and for screen readers, out of sight. */
@@ -363,13 +377,10 @@
     margin-top: 0.1rem;
   }
 
-  /* Lets the browser pull a word down rather than leave one alone on the
-     last line. It handles most cases; the ones it cannot are tied with a
-     hard space at the source. */
-  .block p,
-  .block li {
-    text-wrap: pretty;
-  }
+  /* No text may end on a lone word. The last words of every paragraph are tied
+     with hard spaces at the source, which holds in every browser; this lets the
+     ones that can also even out the lines above. New copy needs its ties. */
+  p, li, dd { text-wrap: pretty; }
 
   .block .lead {
     font-weight: 700;
@@ -462,7 +473,6 @@
 
   .block .facts dd {
     margin: 0;
-    text-wrap: pretty;
   }
 
   /* ---------- Screen 6: Christian Petersen, laid out as a profile ---------- */
@@ -533,21 +543,20 @@
 
   .bio .role { margin: 0.4rem 0 0; }
 
-  /* One more golden step up from the nav: copy, name, opening line. */
+  /* One more golden step up from the nav: copy, name, opening line. Always one
+     line: on tablets it shrinks to the column rather than break. */
   .bio .opening {
-    max-width: 14em;
     margin: 2.1rem 0 0;
-    font-size: calc(var(--nav-size) * 1.618);
+    font-size: min(3.5vw, var(--nav-size) * 1.618);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.1;
-    text-wrap: balance;
+    white-space: nowrap;
   }
 
   .bio .story {
     max-width: 52ch;
     margin: 1.7rem 0 0;
-    text-wrap: pretty;
   }
 
   .bio dl {
@@ -891,23 +900,6 @@
       --pos: 85% 0%;
     }
 
-    /* Two to a row, like the showcase above, and at the showcase's own size.
-       Screen 3's terms are questions ("¿cómo trabajamos?" runs 205px against
-       a 147px column at 360 wide), so on a phone each shows a one-word form
-       instead of shrinking the whole nav: "trabajamos", the longest, is 115px.
-       The question stays in the button for screen readers, out of sight; the
-       short word is hidden from them so the name is not read twice. */
-    #about .term-long {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    #about .term-short { display: inline; }
-
     /* Narrow column: the term gets its own line and the definition sits
        under it. The items then need real air between them, otherwise one
        term runs straight into the previous definition. */
@@ -1049,10 +1041,10 @@
       <div class="shot" data-key="campo" style="--img: url('assets/img/campo.jpg'); --img-phone: url('assets/img/campo-cel.jpg')"></div>
 
       <div class="copy">
-        <p data-key="milanesas">Carne de exportación con 20 días de maduración, huevos pastoriles y rebozado propio de focaccia, panko y centeno orgánico. De nuestra cocina a tu freezer.</p>
-        <p data-key="pan">Trabajamos con harinas orgánicas, masa madre integral y fermentación retrasada en frío. Ese proceso desarrolla el color durante el horneado, y el color es buena parte del sabor de un pan. Sin azúcares, materias grasas ni extractos agregados: solo harina, agua, sal y tiempo.</p>
-        <p data-key="carne">La trazabilidad es lo primero que miramos: de qué campo viene, quién lo crió, qué comió. Recién después hablamos de maduración y de corte. Angus criado a pasto.</p>
-        <p data-key="campo">Nos encanta producir, y sobre todo nos gusta saber de dónde viene cada cosa. Trabajamos con productores que conocemos por nombre, en campos que visitamos, con animales criados como corresponde. Nada de eso es rápido ni se puede apurar. Pero cuando la materia prima es buena de verdad, el resto del trabajo se vuelve más simple.</p>
+        <p data-key="milanesas">Carne de exportación con 20 días de maduración, huevos pastoriles y rebozado propio de focaccia, panko y centeno orgánico. De nuestra cocina a&nbsp;tu&nbsp;freezer.</p>
+        <p data-key="pan">Trabajamos con harinas orgánicas, masa madre integral y fermentación retrasada en frío. Ese proceso desarrolla el color durante el horneado, y el color es buena parte del sabor de un pan. Sin azúcares, materias grasas ni extractos agregados: solo harina, agua, sal&nbsp;y&nbsp;tiempo.</p>
+        <p data-key="carne">La trazabilidad es lo primero que miramos: de qué campo viene, quién lo crió, qué comió. Recién después hablamos de maduración y de corte. Angus criado&nbsp;a&nbsp;pasto.</p>
+        <p data-key="campo">Nos encanta producir, y sobre todo nos gusta saber de dónde viene cada cosa. Trabajamos con productores que conocemos por nombre, en campos que visitamos, con animales criados como corresponde. Nada de eso es rápido ni se puede apurar. Pero cuando la materia prima es buena de verdad, el resto del trabajo se vuelve&nbsp;más&nbsp;simple.</p>
       </div>
     </div>
   </section>
@@ -1078,34 +1070,33 @@
 
       <div class="block" data-key="somos">
         <h2 class="sr-only">¿Quiénes somos?</h2>
-        <p class="lead">Cuidamos y mejoramos el ánimo de las personas.</p>
-        <p>Lo hacemos a través de la cocina y la producción: alimentación en empresas, catering, restaurantes, alimentos elaborados, formación de equipos y producción propia a campo.<br><span class="nb">Del campo a la mesa.</span></p>
+        <p class="lead">Cuidamos y mejoramos el ánimo de las&nbsp;personas.</p>
+        <p>Lo hacemos a través de la cocina y la producción: alimentación en empresas, catering, restaurantes, alimentos elaborados, formación de equipos y producción propia&nbsp;a&nbsp;campo.<br><span class="nb">Del campo&nbsp;a&nbsp;la&nbsp;mesa.</span></p>
       </div>
 
       <div class="block" data-key="hacemos">
         <h2 class="sr-only">¿Qué hacemos?</h2>
         <ul>
-          <li><b>P_Comedores</b> — alimentación para empresas</li>
-          <li><b>LPC Catering</b> — eventos</li>
-          <li><b>LPC Restaurantes</b> — Hermanos, La Valiente, Pick Up, Racket</li>
-          <li><b>P Milas</b> — milanesas congeladas</li>
-          <li><b>La Villa</b> — granja sustentable y producción agropecuaria</li>
-          <li><b>LPC Academia</b> — formación en cocina</li>
-          <li><b>LPC Redes</b> — contenidos</li>
+          <li><b>P_Comedores</b> — alimentación para&nbsp;empresas</li>
+          <li><b>LPC Catering</b> —&nbsp;eventos</li>
+          <li><b>LPC Restaurantes</b> — Hermanos, La Valiente, Pick&nbsp;Up,&nbsp;Racket</li>
+          <li><b>P Milas</b> — milanesas&nbsp;congeladas</li>
+          <li><b>La Villa</b> — granja sustentable y producción&nbsp;agropecuaria</li>
+          <li><b>LPC Academia</b> — formación&nbsp;en&nbsp;cocina</li>
+          <li><b>LPC Redes</b> —&nbsp;contenidos</li>
         </ul>
       </div>
 
       <div class="block" data-key="valores">
         <h2 class="sr-only">Valores</h2>
         <ul>
-          <!-- Hard space: the narrow phone column left "producto." alone. -->
           <li>Calidad en las personas, las cocinas y el&nbsp;producto.</li>
-          <li>Progresar un poco cada día, y nunca creérsela.</li>
-          <li>Crecer suave y en control.</li>
-          <li>Dar trabajo y devolver oportunidades.</li>
-          <li>Tiempo para uno y para nuestras familias.</li>
-          <li>Vivir tranquilos y con orgullo de lo que hacemos.</li>
-          <li>Movernos con elegancia.</li>
+          <li>Progresar un poco cada día, y nunca&nbsp;creérsela.</li>
+          <li>Crecer suave y&nbsp;en&nbsp;control.</li>
+          <li>Dar trabajo y devolver&nbsp;oportunidades.</li>
+          <li>Tiempo para uno y para nuestras&nbsp;familias.</li>
+          <li>Vivir tranquilos y con orgullo de lo que&nbsp;hacemos.</li>
+          <li>Movernos con&nbsp;elegancia.</li>
         </ul>
       </div>
 
@@ -1113,13 +1104,13 @@
         <h2 class="sr-only">¿Cómo trabajamos?</h2>
         <!-- Term + definition: on phones the term takes its own line. -->
         <ul class="defs">
-          <li><b>Servicio y gratitud.</b> Que cada persona se vaya mejor de lo que llegó.</li>
-          <li><b>Uniforme impecable.</b> Es nuestra carta de presentación.</li>
-          <li><b>Cocinas muy limpias.</b> Cocinar es fácil; cuidar la cocina no lo hace cualquiera.</li>
-          <li><b>Buenos productos.</b> Conocerlos, elegirlos y respetar el trabajo que hay detrás.</li>
-          <li><b>Depósitos ordenados.</b> Sin orden no hay progreso.</li>
-          <li><b>Cámaras siempre limpias.</b> No se limpian: están limpias.</li>
-          <li><b>Trabajo en equipo.</b> Colaborar, no competir.</li>
+          <li><b>Servicio y gratitud.</b> Que cada persona se vaya mejor de lo&nbsp;que&nbsp;llegó.</li>
+          <li><b>Uniforme impecable.</b> Es nuestra carta de&nbsp;presentación.</li>
+          <li><b>Cocinas muy limpias.</b> Cocinar es fácil; cuidar la cocina no lo hace&nbsp;cualquiera.</li>
+          <li><b>Buenos productos.</b> Conocerlos, elegirlos y respetar el trabajo que&nbsp;hay&nbsp;detrás.</li>
+          <li><b>Depósitos ordenados.</b> Sin orden no hay&nbsp;progreso.</li>
+          <li><b>Cámaras siempre limpias.</b> No se limpian: están&nbsp;limpias.</li>
+          <li><b>Trabajo en equipo.</b> Colaborar, no&nbsp;competir.</li>
         </ul>
       </div>
 
@@ -1141,21 +1132,21 @@
       <div class="copy">
         <div class="block" data-key="comedores">
           <h2 class="sr-only">Comedores</h2>
-          <p class="lead">Cocinamos todos los días, donde la gente trabaja y&nbsp;estudia.</p>
+          <p class="lead">Cocinamos todos los días, donde la gente trabaja&nbsp;y&nbsp;estudia.</p>
           <dl class="facts">
-            <div><dt>Menú</dt><dd>principal, tarta, pasta, ensaladas y postre</dd></div>
-            <div><dt>Equipo</dt><dd>cocina y servicio propios, en el lugar</dd></div>
-            <div><dt>Comunicación</dt><dd>menú del día en pantallas, redes y cartelería</dd></div>
+            <div><dt>Menú</dt><dd>principal, tarta, pasta, ensaladas&nbsp;y&nbsp;postre</dd></div>
+            <div><dt>Equipo</dt><dd>cocina y servicio propios,&nbsp;en&nbsp;el&nbsp;lugar</dd></div>
+            <div><dt>Comunicación</dt><dd>menú del día en pantallas, redes y&nbsp;cartelería</dd></div>
           </dl>
         </div>
 
         <div class="block" data-key="catering">
           <h2 class="sr-only">Catering</h2>
-          <p class="lead">Del cóctel de pie a la mesa larga.</p>
+          <p class="lead">Del cóctel de pie a la&nbsp;mesa&nbsp;larga.</p>
           <dl class="facts">
-            <div><dt>Formatos</dt><dd>cóctel, mesa deli, buffet, cena servida</dd></div>
-            <div><dt>Experiencias</dt><dd>degustación de carnes, cata de vinos, aceites y&nbsp;panes</dd></div>
-            <div><dt>Incluye</dt><dd>cocina, camareros, barra, cristalería y vajilla</dd></div>
+            <div><dt>Formatos</dt><dd>cóctel, mesa deli, buffet, cena&nbsp;servida</dd></div>
+            <div><dt>Experiencias</dt><dd>degustación de carnes, cata de vinos, aceites&nbsp;y&nbsp;panes</dd></div>
+            <div><dt>Incluye</dt><dd>cocina, camareros, barra, cristalería&nbsp;y&nbsp;vajilla</dd></div>
           </dl>
         </div>
       </div>
@@ -1183,37 +1174,37 @@
       <div class="copy">
         <div class="block" data-key="hermanos">
           <h2 class="sr-only">Hermanos</h2>
-          <p class="lead">Fuego a la vista, vegetales y&nbsp;carnes.</p>
-          <p>Todo pasa por la parrilla, con la cocina abierta al&nbsp;salón.</p>
+          <p class="lead">Fuego a la vista, vegetales&nbsp;y&nbsp;carnes.</p>
+          <p>Todo pasa por la parrilla, con la cocina abierta&nbsp;al&nbsp;salón.</p>
           <dl class="facts">
-            <div><dt>Dónde</dt><dd>Dardo Rocha 2208, San&nbsp;Isidro</dd></div>
-            <div><dt>Cuándo</dt><dd>martes a domingos de 11 a 17; viernes y sábados, también de 19 a&nbsp;00</dd></div>
+            <div><dt>Dónde</dt><dd>Dardo Rocha 2208,&nbsp;San&nbsp;Isidro</dd></div>
+            <div><dt>Cuándo</dt><dd>martes a domingos de 11 a 17; viernes y sábados, también de&nbsp;19&nbsp;a&nbsp;00</dd></div>
             <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/p__hermanos/" target="_blank" rel="noopener">@p__hermanos</a></dd></div>
           </dl>
         </div>
         <div class="block" data-key="valiente">
           <h2 class="sr-only">La Valiente</h2>
-          <p class="lead">Panadería y confitería de masa&nbsp;madre.</p>
-          <p>Harinas orgánicas, fermentación larga y medialunas de&nbsp;manteca.</p>
+          <p class="lead">Panadería y confitería de&nbsp;masa&nbsp;madre.</p>
+          <p>Harinas orgánicas, fermentación larga y medialunas&nbsp;de&nbsp;manteca.</p>
           <dl class="facts">
-            <div><dt>Dónde</dt><dd>Lasalle 433, San&nbsp;Isidro</dd></div>
-            <div><dt>Cuándo</dt><dd>lunes a domingos de 8 a&nbsp;19</dd></div>
+            <div><dt>Dónde</dt><dd>Lasalle 433,&nbsp;San&nbsp;Isidro</dd></div>
+            <div><dt>Cuándo</dt><dd>lunes a domingos de&nbsp;8&nbsp;a&nbsp;19</dd></div>
             <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/lavalientepan/" target="_blank" rel="noopener">@lavalientepan</a></dd></div>
           </dl>
         </div>
         <div class="block" data-key="pickup">
           <h2 class="sr-only">Pick Up</h2>
-          <p class="lead">Todo el día, todos los días.</p>
-          <p>El punto de encuentro del barrio: desayuno, almuerzo y milanesas para&nbsp;llevar.</p>
+          <p class="lead">Todo el día, todos&nbsp;los&nbsp;días.</p>
+          <p>El punto de encuentro del barrio: desayuno, almuerzo y milanesas&nbsp;para&nbsp;llevar.</p>
           <dl class="facts">
-            <div><dt>Dónde</dt><dd>Segundo Fernández 147, San&nbsp;Isidro</dd></div>
-            <div><dt>Cuándo</dt><dd>lunes a domingos de 8 a&nbsp;20</dd></div>
+            <div><dt>Dónde</dt><dd>Segundo Fernández 147,&nbsp;San&nbsp;Isidro</dd></div>
+            <div><dt>Cuándo</dt><dd>lunes a domingos de&nbsp;8&nbsp;a&nbsp;20</dd></div>
             <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/pickupsanisidro/" target="_blank" rel="noopener">@pickupsanisidro</a></dd></div>
           </dl>
         </div>
         <div class="block" data-key="racket">
           <h2 class="sr-only">Racket</h2>
-          <p class="lead">Cocina de club.</p>
+          <p class="lead">Cocina&nbsp;de&nbsp;club.</p>
           <p>Parrilla y terraza, al lado de las&nbsp;canchas.</p>
           <dl class="facts">
             <div><dt>Dónde</dt><dd>Valentín Alsina 1450, Buenos&nbsp;Aires</dd></div>
@@ -1228,21 +1219,21 @@
       <figure class="portrait">
         <img src="assets/img/christian.jpg" width="1700" height="2380" alt="Christian Petersen en el campo, con una gallina en brazos." loading="lazy">
         <blockquote cite="https://caras.perfil.com/noticias/actualidad/christian-petersen-y-su-novia-sofia.phtml">
-          <p>“La cocina<br>nos une,<br>nutre y<br>nos cuida”</p>
+          <p>“La&nbsp;cocina<br>nos&nbsp;une,<br>nutre&nbsp;y<br>nos&nbsp;cuida”</p>
         </blockquote>
       </figure>
       <div class="bio">
         <h2 id="team-name">Christian Petersen</h2>
-        <p class="role">Chef, conductor y empresario</p>
-        <p class="opening">Cuarenta años cocinando</p>
-        <p class="story">Empezó en 1986, en las cocinas del colegio Marín y del Club Náutico San Isidro. Después se formó en París, en Le Cordon Bleu y el Ritz Escoffier, y en The Culinary Institute of America. Desde 1999 cocina también en televisión, con programas que ganaron varios premios Martín Fierro.</p>
+        <p class="role">Chef, conductor y&nbsp;empresario</p>
+        <p class="opening">Cuarenta años&nbsp;cocinando</p>
+        <p class="story">Empezó en 1986, en las cocinas del colegio Marín y del Club Náutico San Isidro. Después se formó en París, en Le Cordon Bleu y el Ritz Escoffier, y en The Culinary Institute of America. Desde 1999 cocina también en televisión, con programas que ganaron varios premios Martín&nbsp;Fierro.</p>
         <dl>
-          <dt>1994</dt><dd>Primer premio en el concurso de Miguel Brascó, con Gato Dumas como jurado</dd>
-          <dt>1999</dt><dd><cite>Los Petersen Gourmet</cite>, en televisión</dd>
-          <dt>2018</dt><dd>Jurado de <cite>El gran premio de la cocina</cite></dd>
-          <dt>2020</dt><dd><a href="https://www.planetadelibros.com.ar/libro-carne-y-fuego/309469" target="_blank" rel="noopener"><cite>Carne y Fuego</cite>, libro</a></dd>
-          <dt>2022</dt><dd><a href="https://www.planetadelibros.com.ar/libro-al-hueso/355228" target="_blank" rel="noopener"><cite>¡Al Hueso!</cite>, libro</a></dd>
-          <dt>2025</dt><dd><a href="https://catapulta.net/ar/libros/detalle/2176" target="_blank" rel="noopener"><cite>Milanesas</cite>, libro</a></dd>
+          <dt>1994</dt><dd>Primer premio en el concurso de Miguel Brascó, con Gato Dumas&nbsp;como&nbsp;jurado</dd>
+          <dt>1999</dt><dd><cite>Los Petersen Gourmet</cite>, en&nbsp;televisión</dd>
+          <dt>2018</dt><dd>Jurado de <cite>El gran premio de&nbsp;la&nbsp;cocina</cite></dd>
+          <dt>2020</dt><dd><a href="https://www.planetadelibros.com.ar/libro-carne-y-fuego/309469" target="_blank" rel="noopener"><cite>Carne y Fuego</cite>,&nbsp;libro</a></dd>
+          <dt>2022</dt><dd><a href="https://www.planetadelibros.com.ar/libro-al-hueso/355228" target="_blank" rel="noopener"><cite>¡Al Hueso!</cite>,&nbsp;libro</a></dd>
+          <dt>2025</dt><dd><a href="https://catapulta.net/ar/libros/detalle/2176" target="_blank" rel="noopener"><cite>Milanesas</cite>,&nbsp;libro</a></dd>
         </dl>
       </div>
     </article>
@@ -1252,7 +1243,7 @@
     <div>
       <h2 id="contact-title">contacto</h2>
       <dl class="reach">
-        <div class="wide"><dt>Pedí tu presupuesto</dt><dd>Comedores, catering y&nbsp;eventos.</dd></div>
+        <div class="wide"><dt>Pedí tu&nbsp;presupuesto</dt><dd>Comedores, catering&nbsp;y&nbsp;eventos.</dd></div>
         <div><dt>Restaurantes</dt><dd>
           <a href="#places" data-go="hermanos">Hermanos</a><br>
           <a href="#places" data-go="valiente">La Valiente</a><br>
