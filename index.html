@@ -593,51 +593,16 @@
     .bio dd a:hover { transform: scale(1.07); }
   }
 
-  /* ---------- Screen 7: the companies we work with, on an endless line ----------
-
-     One strip repeated four times. The strip carries its own trailing gap, so
-     sliding the belt by exactly one strip lands on an identical picture and
-     the loop has no visible end. The window's edges do the cutting. */
-  #brands {
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-  }
-
-  .belt {
-    display: flex;
-    flex: none;
-    animation: belt 53s linear infinite;
-  }
-
-  .belt img {
-    display: block;
-    flex: none;
-    width: auto;
-    height: clamp(4rem, 6.2vw, 7.5rem);
-  }
-
-  @keyframes belt {
-    to { transform: translateX(-25%); }
-  }
-
-  /* No travel: the strip stands still and can be scrolled by hand. */
-  @media (prefers-reduced-motion: reduce) {
-    #brands { overflow-x: auto; }
-    .belt { animation: none; }
-    .belt img + img { display: none; }
-  }
-
-  /* ---------- Screen 8: contact ----------
+  /* ---------- Screen 7: contact ----------
 
      The site opens on white and closes on ink. The address is the picture
      here: it runs the full width of the grid, and the facts above it sit on
-     the nav's four columns. */
+     the nav's four columns. The brand line floats between the two, low of the
+     middle: the air above it is 1.618 times the air below. */
   #contact {
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     padding: 1.7rem var(--gutter) 2.4rem;
     overflow: hidden;
     --tone: #ffffff;
@@ -660,6 +625,51 @@
     margin: 3.25rem 0 0;
     font-size: var(--copy-size);
     line-height: 1.5;
+  }
+
+  /* The companies we work with, on an endless line. One strip repeated four
+     times: it carries its own trailing gap, so sliding the belt by exactly one
+     strip lands on an identical picture and the loop has no visible end. The
+     line keeps to the grid's margins and fades out at both. */
+  .brands {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+  }
+
+  #contact::before,
+  #contact::after { content: ""; }
+  #contact::before { flex: 1.618 1 0; order: 1; }
+  .brands { order: 2; }
+  #contact::after { flex: 1 1 0; order: 3; }
+  .write { order: 4; }
+
+  .belt {
+    display: flex;
+    width: max-content;
+    animation: belt 53s linear infinite;
+  }
+
+  /* The strip is drawn in blacks and greys; here it is all white. */
+  .belt img {
+    display: block;
+    flex: none;
+    width: auto;
+    height: clamp(3.4rem, 6.2vw, 7.5rem);
+    filter: brightness(0) invert(1);
+  }
+
+  @keyframes belt {
+    to { transform: translateX(-25%); }
+  }
+
+  /* No travel: the strip stands still and can be scrolled by hand. */
+  @media (prefers-reduced-motion: reduce) {
+    .brands { overflow-x: auto; }
+    .belt { animation: none; }
+    .belt img + img { display: none; }
   }
 
   .reach dt { font-weight: 700; }
@@ -711,25 +721,7 @@
     .copy-mail:hover { transform: scale(1.07); }
   }
 
-  /* ---------- Finding the way: the arrow on the opening, the marks ---------- */
-
-  #intro { position: relative; }
-
-  .next {
-    position: absolute;
-    bottom: 1.2rem;
-    left: 50%;
-    width: 3rem;
-    height: 3rem;
-    margin: 0 0 0 -1.5rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    cursor: pointer;
-  }
-
-  .next svg { display: block; margin: auto; }
+  /* ---------- Finding the way: the marks ---------- */
 
   /* One mark per screen, at the right edge, in the nav's own grammar: the type's
      colour, the current one full, the rest at --dim. The radius is the nav size
@@ -743,7 +735,13 @@
     z-index: 5;
     transform: translateY(-50%);
     color: var(--ink);
-    transition: color 300ms ease;
+    transition: color 300ms ease, opacity 300ms ease, visibility 300ms;
+  }
+
+  /* The opening is the logo and nothing else. */
+  .marks.is-off {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .marks a {
@@ -783,8 +781,7 @@
       [data-key="valiente"]) { --tone: #ffffff; }
   }
 
-  .marks a:focus-visible,
-  .next:focus-visible {
+  .marks a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: -2px;
   }
@@ -831,6 +828,13 @@
     }
 
     .reach .wide { grid-column: 1 / -1; }
+
+    /* Browser bars out: the list closes up so the brand line keeps its air. */
+    @media (max-height: 680px) {
+      #contact { padding-bottom: 1.3rem; }
+      .reach { row-gap: 0.7rem; margin-top: 1.2rem; line-height: 1.3; }
+      .copy-mail { margin-bottom: 0.3rem; }
+    }
 
     /* Broken at the @ and before the ending, so it can be read at a glance. */
     .mail { font-size: 9.6vw; line-height: 1.05; }
@@ -1026,9 +1030,6 @@
       <img class="logo" src="assets/logo.svg" alt="Los Petersen Cocineros &amp; Cía.">
       <img class="statement" src="assets/intro-text.svg" alt="Los Petersen Cocineros &amp; Cía. Empresa familiar con más de 55 años de trayectoria. Respeto por el producto, tradición y fiel equipo humano.">
     </div>
-    <button class="next" type="button" aria-label="Ir a la siguiente sección">
-      <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg>
-    </button>
   </section>
 
   <section class="screen" id="showcase">
@@ -1247,15 +1248,6 @@
     </article>
   </section>
 
-  <section class="screen" id="brands" aria-label="Marcas con las que trabajamos">
-    <div class="belt">
-      <img src="assets/brands.svg" width="2322" height="120" alt="Universidad de San Andrés, BBVA, Rutini, Lacoste, Galicia, Tres Cruces, Racket Club, Brangus Argentina, Peroni Italia y Techint.">
-      <img src="assets/brands.svg" width="2322" height="120" alt="">
-      <img src="assets/brands.svg" width="2322" height="120" alt="">
-      <img src="assets/brands.svg" width="2322" height="120" alt="">
-    </div>
-  </section>
-
   <section class="screen" id="contact" aria-labelledby="contact-title">
     <div>
       <h2 id="contact-title">contacto</h2>
@@ -1271,20 +1263,27 @@
         <div class="wide"><dt>Instagram</dt><dd><a href="https://www.instagram.com/lospetersencocineros/" target="_blank" rel="noopener">@lospetersencocineros</a></dd></div>
       </dl>
     </div>
-    <div>
+    <div class="brands" role="group" aria-label="Marcas con las que trabajamos">
+      <div class="belt">
+        <img src="assets/brands.svg" width="2322" height="120" alt="Universidad de San Andrés, BBVA, Rutini, Lacoste, Galicia, Tres Cruces, Racket Club, Brangus Argentina, Peroni Italia y Techint.">
+        <img src="assets/brands.svg" width="2322" height="120" alt="">
+        <img src="assets/brands.svg" width="2322" height="120" alt="">
+        <img src="assets/brands.svg" width="2322" height="120" alt="">
+      </div>
+    </div>
+    <div class="write">
       <button class="copy-mail" type="button" aria-live="polite">copiar mail</button>
       <a class="mail" href="mailto:eventos@petersencocineros.com.ar"><span>eventos@</span><span>petersencocineros</span><span>.com.ar</span></a>
     </div>
   </section>
 
-  <nav class="marks" aria-label="Secciones">
+  <nav class="marks is-off" aria-label="Secciones">
     <a href="#intro"><span>inicio</span></a>
     <a href="#showcase"><span>producto</span></a>
     <a href="#about"><span>nosotros</span></a>
     <a href="#services"><span>servicios</span></a>
     <a href="#places"><span>restaurantes</span></a>
     <a href="#team"><span>Christian</span></a>
-    <a href="#brands"><span>marcas</span></a>
     <a href="#contact"><span>contacto</span></a>
   </nav>
 
@@ -1451,6 +1450,7 @@
       if (n === i) m.setAttribute('aria-current', 'true');
       else m.removeAttribute('aria-current');
     });
+    marks[0].parentNode.classList.toggle('is-off', i === 0);
     tint();
   }
 
@@ -1502,7 +1502,7 @@
   }, { passive: true });
   mark(nearest());
 
-  // The marks, the arrow and the restaurants named in the contact screen.
+  // The marks and the restaurants named in the contact screen.
   document.querySelectorAll('.marks a, a[data-go]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -1510,11 +1510,6 @@
       if (a.dataset.go) document.querySelector('#places .nav [data-key="' + a.dataset.go + '"]').click();
       goTo(screens.indexOf(document.querySelector(a.getAttribute('href'))));
     });
-  });
-
-  intro.querySelector('.next').addEventListener('click', function (e) {
-    e.stopPropagation();   // the rest of the opening swaps logo and text
-    goTo(1);
   });
 
   if (glide) {
