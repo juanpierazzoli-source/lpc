@@ -661,13 +661,13 @@
     animation: belt 53s linear infinite;
   }
 
-  /* The strip is drawn in blacks and greys; here it is all white. */
+  /* The strip is drawn in white for the dark ground, except Tres Cruces: its
+     bull keeps the logo's own grey scale, shifted up towards white. */
   .belt img {
     display: block;
     flex: none;
     width: auto;
     height: clamp(3.4rem, 6.2vw, 7.5rem);
-    filter: brightness(0) invert(1);
   }
 
   @keyframes belt {
@@ -791,8 +791,13 @@
   }
 
   @media (max-width: 768px) and (max-aspect-ratio: 7/10) {
-    .shot:is([data-key="carne"], [data-key="catering"],
-      [data-key="valiente"]) { --tone: #ffffff; }
+    .shot:is([data-key="catering"], [data-key="valiente"]) { --tone: #ffffff; }
+    .shot[data-key="carne"] { --tone: var(--ink); }
+  }
+
+  /* On a tall phone the marks come down from the boards onto the steak. */
+  @media (max-width: 768px) and (max-aspect-ratio: 49/100) {
+    .shot[data-key="carne"] { --tone: #ffffff; }
   }
 
   .marks a:focus-visible {
@@ -997,9 +1002,9 @@
      Any shot in either section opts in by carrying --img-phone; the rest keep
      the landscape photo and their own mobile framing above.
 
-     carne-cel is cut from the landscape carne photo by code: the plate starts
-     at the very top of that frame, so its out-of-focus marble was mirrored
-     upward to push the steak clear of the copy (source: FOTOS/carne_celular).
+     carne-cel is cut from the same photo as the landscape carne by code: the
+     blurred boards above the plate are mirrored upward to push the steak clear
+     of the copy (source: FOTOS/carne_celular).
      campo-cel is cut the same way: the old mobile framing of campo, lowered
      by mirroring the blurred tree line above it (source: FOTOS/campo_celular). */
   @media (max-width: 768px) and (max-aspect-ratio: 7/10) {
